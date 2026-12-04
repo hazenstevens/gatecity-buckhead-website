@@ -23,22 +23,25 @@ export default async () => {
   let entries = [];
   try {
     const r = await fetch(playlistUrl, { headers: { "user-agent": "gatecitybuckhead.com latest-message" } });
-    if (r.ok) entries = parse(await r.text());
+    if (r.ok) entries = parse(await r.text()).map(e => ({ ...e, inPlaylist: true }));
   } catch (e) { /* fall through */ }
-  if (!entries.filter(isMessage).length) {
+  if (!entries.length) {
     // RSS feeds don't support newer short playlist IDs, so read the playlist page itself.
     try {
       const r = await fetch("https://www.youtube.com/playlist?list=" + playlist, { headers: { "user-agent": "Mozilla/5.0", "accept-language": "en-US" } });
-      if (r.ok) entries = parsePlaylistPage(await r.text());
+      if (r.ok) entries = parsePlaylistPage(await r.text()).map(e => ({ ...e, inPlaylist: true }));
     } catch (e) { /* fall through */ }
   }
-  if (!entries.filter(isMessage).length) {
+  const fromPlaylist = entries.filter(e => e.inPlaylist);
+  if (!entries.filter(e => isMessage(e) || (e.inPlaylist && notExtra(e))).length) {
     try {
       const r = await fetch(channelUrl, { headers: { "user-agent": "gatecitybuckhead.com latest-message" } });
       if (r.ok) entries = parse(await r.text());
     } catch (e) { /* skip */ }
   }
-  const messages = entries.filter(isMessage).sort((a, b) => (a.published < b.published ? 1 : -1));
+  // Playlist entries count as messages even without "Part N" (one-off Sundays like
+  // "Title | Formed to Bless"); channel-feed entries still need the part number.
+  const messages = entries.filter(e => isMessage(e) || (e.inPlaylist && notExtra(e))).sort((a, b) => (a.published < b.published ? 1 : -1));
   if (!messages.length) return json({ error: "no message found" }, 404);
   const m = messages[0];
   // Two title formats: old "Series | Part N: Title" and, since Nov 2026,
@@ -46,6 +49,11 @@ export default async () => {
   let series = "", part = null, messageTitle = m.title;
   const nm = m.title.match(/^(.+?)\s*\|\s*(.+?),\s*Part\s*(\d+)\s*$/i);
   if (nm) { messageTitle = nm[1].trim(); series = nm[2].trim(); part = Number(nm[3]); }
+  else if (!/Part\s*\d+/i.test(m.title) && m.title.includes("|")) {
+    // One-off Sunday: "Title | Series" with no part number.
+    const i = m.title.indexOf("|");
+    messageTitle = m.title.slice(0, i).trim(); series = m.title.slice(i + 1).trim();
+  }
   else {
     const parts = m.title.split("|").map(s => s.trim());
     series = parts.length > 1 ? parts[0] : "";
@@ -66,6 +74,15 @@ export default async () => {
     updated: new Date().toISOString(),
   });
 };
+
+function notExtra(e) {
+  const t = e.title;
+  if (/#?shorts/i.test(t)) return false;
+  if (/worship\s*&\s*message/i.test(t) || /worship\s*&amp;\s*message/i.test(t)) return false;
+  if (/GateCity (Buckhead )?Worship/i.test(t)) return false;
+  if (/^Ministry Time/i.test(t) || /Full Worship Set/i.test(t)) return false;
+  return true;
+}
 
 function isMessage(e) {
   const t = e.title;
