@@ -216,12 +216,7 @@ def gtag():
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
             "gtag('js',new Date());%s" % (ids[0], cfg) + CLICK_EVENTS + "</script>")
 
-SCHEMA = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Church",
-"name":"GateCity Buckhead","url":"https://gatecitybuckhead.com/","logo":"https://gatecitybuckhead.com/assets/img/logo.png",
-"description":"A presence-centered church in Buckhead, Atlanta. Sundays at 11am at Atlanta International School.",
-"address":{"@type":"PostalAddress","streetAddress":"2890 N Fulton Dr NE","addressLocality":"Atlanta","addressRegion":"GA","postalCode":"30305","addressCountry":"US"},
-"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"12:30"},
-"parentOrganization":{"@type":"Organization","name":"All Peoples Church, Inc."}}</script>"""
+SCHEMA = """<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Church", "name": "GateCity Buckhead", "alternateName": "All Peoples Church, Inc.", "url": "https://gatecitybuckhead.com/", "telephone": "+1-404-419-7476", "image": "https://gatecitybuckhead.com/assets/img/hero.jpg", "logo": "https://gatecitybuckhead.com/assets/img/icon-512.png", "description": "A non-denominational, Spirit-filled, multi-ethnic church in Buckhead, Atlanta. Sundays at 11am at Atlanta International School, with BuckCity Kids for age 3 through 5th grade.", "address": {"@type": "PostalAddress", "streetAddress": "2890 N Fulton Dr NE", "addressLocality": "Atlanta", "addressRegion": "GA", "postalCode": "30305", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.833876, "longitude": -84.3785181}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:15", "closes": "13:30"}], "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJOT2M3r0P9YgRZCO6U3aUlPM", "parentOrganization": {"@type": "Organization", "name": "All Peoples Church, Inc."}, "sameAs": ["https://www.instagram.com/gcbuckhead/", "https://www.facebook.com/gatecitybuckhead", "https://www.youtube.com/@GateCityBuckhead"]}</script>"""  # one merged Church block (Dec 17 2026); hours match Google listing
 
 # per-page link-preview image (path from site root); pages not listed use LINKS["OG_IMAGE"]
 PAGE_OG = {
