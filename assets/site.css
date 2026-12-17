@@ -577,3 +577,10 @@ section.wwj-invite{padding:clamp(28px,4vw,48px) 0}
 
 /* Next-step buttons wrap on phones (Nov 22, 2026) */
 .q-answer .btn,.plan-starts .btn,.post-body .next-step .btn,.post-body .gifts-cta .btn{white-space:normal;max-width:100%;line-height:1.35}
+
+/* Most read list */
+.mr-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.mr-list a{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3;transition:color .2s}
+.mr-list a:hover,.mr-list a:focus-visible{color:var(--green)}
+.mr-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EAF6EF;color:var(--green);font-size:14px;font-weight:700}
+@media (max-width:700px){.mr-list{grid-template-columns:1fr}}

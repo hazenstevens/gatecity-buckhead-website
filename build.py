@@ -452,6 +452,7 @@ def fill(text, extra=None):
     vals["GTAG"] = gtag()
     vals["SCHEMA"] = SCHEMA
     vals["VISION_VIDEO"] = vision_video()
+    vals["MOST_READ"] = most_read_html()
     vals["GIFTS_DATA"] = gifts_json()
     vals["ASSESS_SEND_TO"] = ("%s/%s" % (ADS_ID, ASSESS_CONV_LABEL)) if (ADS_ID and ASSESS_CONV_LABEL) else ""
     vals.setdefault("ROBOTS", "")
@@ -545,6 +546,32 @@ def with_midpost_cta(body):
 def nice_date(iso):
     d = datetime.date.fromisoformat(iso)
     return d.strftime("%B %-d, %Y")
+
+
+# "What others are reading": the blog posts that bring the most visitors from Google
+# (Search Console clicks, Sep 17 to Dec 17, 2026). Refresh this list each quarter.
+MOST_READ = [
+    "how-to-pray-for-your-son",
+    "9-gifts-of-the-holy-spirit",
+    "how-to-pray-for-your-daughter",
+    "what-is-a-non-denominational-church",
+    "the-towel-before-the-title-understanding-the-five-fold-ministry",
+    "greek-words-in-the-bible",
+    "what-does-selah-mean",
+    "what-does-hallelujah-mean",
+]
+
+
+def most_read_html(limit=8, heading="What others are reading."):
+    posts = {p["slug"]: p for p in load_posts()}
+    lis = []
+    for n, slug in enumerate([s for s in MOST_READ if s in posts][:limit], 1):
+        p = posts[slug]
+        short = re.split(r"(?<=\?)\s|:", p["title"])[0]
+        lis.append('<li><a href="/blog/%s"><span class="mr-n">%d</span><span class="mr-t">%s</span></a></li>'
+                   % (slug, n, _html.escape(short)))
+    return ('<section class="tight most-read"><div class="wrap"><div class="eyebrow">Most read</div>'
+            '<h2>%s</h2><ol class="mr-list">%s</ol></div></section>' % (heading, "".join(lis)))
 
 
 def post_card(p, heading="h3"):
@@ -1005,6 +1032,9 @@ QA_POSTS = {
     "what-does-hosanna-mean": "What does hosanna mean?",
     "the-towel-before-the-title-understanding-the-five-fold-ministry": "What is the five-fold ministry?",
     "types-of-prayer": "What are the types of prayer?",
+    "kairos-moment": "What is a kairos moment?",
+    "spiritual-self-defense": "What is spiritual warfare?",
+    "the-baptism-of-water-and-fire": "What is the baptism of fire?",
 }
 
 
@@ -1105,6 +1135,45 @@ def video_ld(s):
     return '\n<script type="application/ld+json">%s</script>\n' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
 
 
+# Written summaries on series pages, so search engines and AI tools can read what each
+# message is about. Each message is matched to its companion blog post; the summary is
+# that post's description. New messages: add "summary" to the part in series_data.py.
+PART_BLOGS = {
+    ("manifest", 2): "walking-in-the-holy-spirit-amp-producing-lovenbsp",
+    ("manifest", 3): "understanding-the-gifts-of-the-holy-spirit",
+    ("manifest", 4): "spiritual-mothers-praying-beyond-the-story-you-can-see",
+    ("manifest", 5): "the-towel-before-the-title-understanding-the-five-fold-ministry",
+    ("manifest", 6): "of-one-accord-discovering-the-power-of-unity-in-your-home",
+    ("manifest", 7): "grant-us-boldness",
+    ("start-strong", 1): "start-strong-part-1-count-the-cost",
+    ("start-strong", 2): "start-strong-part-2-sell-all-for-the-ultimate-riches",
+    ("blessed-to-be-a-blessing", 1): "the-pilgrim-faith-of-abraham-blessed-to-be-a-blesssing",
+    ("blessed-to-be-a-blessing", 4): "possessing-the-gates-gods-heart-for-the-nations",
+    ("messiah", 2): "a-thousand-miles-to-kneel",
+    ("messiah", 3): "messiah-god-in-the-flesh-will-come-again",
+    ("wisdom-for-wealth", 1): "wisdom-for-wealth-how-to-master-money-before-it-masters-you",
+    ("wisdom-for-wealth", 3): "wisdom-for-wealth-the-three-rules-that-produce-it",
+    ("culture-of-hunger", 2): "hunger-for-the-word",
+    ("culture-of-hunger", 3): "hunger-and-thirst-for-righteousness",
+    ("incense-and-oil", 1): "the-desire-to-go-up",
+    ("incense-and-oil", 2): "the-snare-is-broken",
+    ("incense-and-oil", 3): "a-quieted-soul",
+    ("incense-and-oil", 4): "unity-releases-blessing",
+    ("detox", 2): "detox-part-two-remove",
+}
+
+
+def _part_summary(desc):
+    d = re.sub(r"\s+", " ", desc.replace("\u2014", ", ").replace("\u2013", ", ")).strip()
+    for a, b in (("In this week\u2019s blog, ", "In this message, "), ("In this week's blog, ", "In this message, "),
+                 ("In this blog, ", "In this message, "), ("This week\u2019s blog ", "This message "), ("this week\u2019s blog", "this message")):
+        d = d.replace(a, b)
+    if not d.endswith((".", "?", "!")):
+        cut = max(d.rfind(". "), d.rfind("? "), d.rfind("! "))
+        d = d[:cut + 1] if cut > 40 else ""
+    return d
+
+
 def series_pages():
     import html as H
     from series_data import SERIES
@@ -1116,9 +1185,14 @@ def series_pages():
         n = len(s["parts"])
         p1 = s["parts"][0]
         yt_list = "https://www.youtube.com/playlist?list=" + s["playlist"]
+        for p in s["parts"]:
+            bs = PART_BLOGS.get((s["slug"], p["n"]))
+            if bs and bs in posts:
+                p.setdefault("summary", _part_summary(posts[bs].get("description", "")))
+                p["blog"] = bs
         parts = "\n".join(f"""      <div class="card part-card">
         <a class="msg-thumb" href="https://www.youtube.com/watch?v={p['video']}&list={s['playlist']}" data-yt-embed="{p['video']}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{p['video']}/hqdefault.jpg" alt="{H.escape(s['name'])} Part {p['n']}: {H.escape(p['title'])}" loading="lazy"><span class="play" aria-hidden="true"></span></a>
-        <div class="card-body"><div class="card-when">Part {p['n']}</div><h3>{H.escape(p['title'])}</h3></div>
+        <div class="card-body"><div class="card-when">Part {p['n']}</div><h3>{H.escape(p['title'])}</h3>{('<p>' + H.escape(p['summary']) + '</p>') if p.get('summary') else ''}{('<a class="card-link" href="/blog/' + p['blog'] + '">Read it as a blog <span class="arrow">&rarr;</span></a>') if p.get('blog') else ''}</div>
       </div>""" for p in s["parts"])
         qs = s.get("questions") or []
         qblock = ('\n<section class="tight plan-questions"><div class="wrap"><div class="eyebrow">Questions this series answers</div><ul class="plan-points">%s</ul></div></section>\n' % "".join("<li>%s</li>" % H.escape(q) for q in qs)) if qs else ""
@@ -1333,7 +1407,7 @@ def questions_pages():
     </div>
   </div>
 </section>
-""" % "\n".join(items) + CTA_DEEPER
+""" % "\n".join(items) + most_read_html() + CTA_DEEPER
     from questions_data import BLOG_QUESTIONS
     import os as _os
     more = ""
