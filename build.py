@@ -1192,6 +1192,26 @@ def _part_summary(desc):
     return d
 
 
+def _transcript_html(slug, n):
+    """Cleaned message transcript from transcripts-src/<slug>-<n>.md, as HTML (## = subhead)."""
+    import html as H, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "transcripts-src", "%s-%s.md" % (slug, n))
+    if not os.path.exists(path):
+        return ""
+    out = []
+    for block in open(path, encoding="utf-8").read().strip().split("\n\n"):
+        b = block.strip()
+        if not b:
+            continue
+        if b.startswith("## "):
+            out.append("<h4>%s</h4>" % H.escape(b[3:].strip()))
+        elif b.startswith('"') or b.startswith("\u201c") or b.startswith('..."'):
+            out.append('<blockquote>%s</blockquote>' % H.escape(b))
+        else:
+            out.append("<p>%s</p>" % H.escape(b))
+    return "\n".join(out)
+
+
 def series_pages():
     import html as H
     from series_data import SERIES
@@ -1260,6 +1280,25 @@ def series_pages():
     <div class="cards">
 {pcards}
     </div>
+  </div>
+</section>
+"""
+        tx = [(p, _transcript_html(s["slug"], p["n"])) for p in s["parts"]]
+        tx = [(p, h) for p, h in tx if h]
+        if tx:
+            items = "\n".join(f"""      <details class="transcript">
+        <summary><span class="card-when">Part {p['n']}</span> {H.escape(p['title'])}<span class="tx-open">Read the transcript</span></summary>
+        <div class="transcript-body">
+{h}
+        </div>
+      </details>""" for p, h in tx)
+            body += f"""
+<section class="tight transcripts">
+  <div class="wrap">
+    <div class="eyebrow">Read the Messages</div>
+    <h2>Prefer to read?</h2>
+    <p class="lede">Full transcripts, lightly edited so they read well.</p>
+{items}
   </div>
 </section>
 """

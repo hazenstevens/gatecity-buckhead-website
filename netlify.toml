@@ -13,6 +13,12 @@
   skip_processing = false
 
 [[redirects]]
+  from = "/transcripts-src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/location"
   to = "/new-here/#directions"
   status = 301

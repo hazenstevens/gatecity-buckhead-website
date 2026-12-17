@@ -584,3 +584,13 @@ section.wwj-invite{padding:clamp(28px,4vw,48px) 0}
 .mr-list a:hover,.mr-list a:focus-visible{color:var(--green)}
 .mr-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EAF6EF;color:var(--green);font-size:14px;font-weight:700}
 @media (max-width:700px){.mr-list{grid-template-columns:1fr}}
+
+/* Message transcripts on series pages */
+section.transcripts details.transcript{border:1px solid rgba(16,68,49,.15);border-radius:12px;margin:14px 0;background:#fff}
+section.transcripts summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:600;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+section.transcripts summary::-webkit-details-marker{display:none}
+section.transcripts summary .tx-open{margin-left:auto;font-weight:500;color:var(--green-ink);font-size:14px}
+section.transcripts details[open] summary .tx-open{visibility:hidden}
+section.transcripts .transcript-body{padding:0 20px 20px;max-width:720px;line-height:1.65}
+section.transcripts .transcript-body h4{margin:24px 0 8px}
+section.transcripts .transcript-body blockquote{margin:12px 0;padding-left:16px;border-left:3px solid var(--green-ink);font-style:italic}
