@@ -658,7 +658,8 @@ def render_blog(head, header, footer):
                        % (_html.escape(c["name"]), "".join(post_card(SLUGS[s]) for s in same), c["slug"]))
         extra["POST_RELATED"] = rel
         extra["POST_FEEDBACK"] = FEEDBACK_HTML.replace("{page}", path)
-        extra["POST_BODY"] = extra["POST_BODY"] + "\n" + post_ld(p)
+        extra["POST_BYLINE"], extra["POST_AUTHOR_CARD"] = author_bits(p)
+        extra["POST_BODY"] = extra["POST_BODY"] + "\n" + post_ld(p) + qa_ld(p)
         doc = (
             "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n%s</head>\n<body class=\"solid-header\">\n%s\n%s\n%s\n</body>\n</html>\n"
             % (fill(head, extra), fill(header), fill(post_tpl, extra), fill(footer))
@@ -958,13 +959,99 @@ def _et(d):
                                      ZoneInfo("America/New_York")).isoformat()
 
 
+# Author byline + bio shown on blog posts (DRAFT bios, pending Hazen's OK, Dec 17 2026).
+AUTHORS = {
+    "Hazen Stevens": {
+        "photo": "/assets/img/team/hazen.jpg",
+        "title": "Lead Pastor, GateCity Buckhead",
+        "bio": "Hazen Stevens is the Lead Pastor of GateCity Buckhead in Atlanta, which he leads with his wife, Hannah. He has served in ministry for about 20 years, has written books including Manifest, Conversations and Transformed, and is completing a master's at Asbury Theological Seminary.",
+    },
+    "Hannah Stevens": {
+        "photo": "/assets/img/team/hannah.jpg",
+        "title": "Co-Pastor, GateCity Buckhead",
+        "bio": "Hannah Stevens is Co-Pastor of GateCity Buckhead in Atlanta, where she leads spiritual formation and small groups. She is the author of The Surrendered Mind and co-author of Conversations.",
+    },
+}
+
+# Question-and-answer markup for blog posts that answer a question in their opening.
+# The answer is the post's first full paragraph (skipping "Adapted from..." notes), so it
+# always matches what readers see on the page.
+QA_POSTS = {
+    "9-gifts-of-the-holy-spirit": "What are the 9 gifts of the Holy Spirit?",
+    "does-the-holy-spirit-live-in-me": "Does the Holy Spirit live in me?",
+    "how-to-be-filled-with-the-holy-spirit": "How are you filled with the Holy Spirit?",
+    "how-to-be-saved": "How are you saved?",
+    "how-to-fast-biblically": "What is biblical fasting?",
+    "how-to-hear-gods-voice": "How do you hear God's voice?",
+    "how-to-pray-for-your-daughter": "How do I pray for my daughter?",
+    "how-to-pray-for-your-son": "How do I pray for my son?",
+    "is-the-holy-spirit-a-person": "Is the Holy Spirit a person?",
+    "pray-without-ceasing": "What does it mean to pray without ceasing?",
+    "prayer-closet": "What is a prayer closet?",
+    "what-does-it-mean-to-be-born-again": "What does it mean to be born again?",
+    "what-happens-when-you-die": "What happens when you die?",
+    "what-is-a-non-denominational-church": "What is a non-denominational church?",
+    "what-is-corporate-prayer": "What is corporate prayer?",
+    "what-is-grace": "What is grace?",
+    "what-is-intercessory-prayer": "What is intercessory prayer?",
+    "what-is-revival": "What is revival?",
+    "what-is-sin": "What is sin?",
+    "what-is-speaking-in-tongues": "What is speaking in tongues?",
+    "what-is-the-gospel": "What is the gospel?",
+    "what-is-worship": "What is worship?",
+    "what-does-selah-mean": "What does selah mean?",  # preview: answer-first opening (Dec 17)
+}
+
+
+def _first_answer(body):
+    import html as H
+    for raw in re.findall(r"<p[^>]*>(.*?)</p>", body, re.S):
+        t = H.unescape(re.sub(r"<[^>]+>", "", raw)).strip()
+        t = re.sub(r"\s+", " ", t)
+        if len(t) > 60 and not t.lower().startswith("adapted from"):
+            return t
+    return ""
+
+
+def qa_ld(p):
+    import json
+    q = QA_POSTS.get(p["slug"])
+    a = _first_answer(p["body"]) if q else ""
+    if not a:
+        return ""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}]}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+
+
+def author_bits(p):
+    """Top byline (photo, name, dates) and the end-of-post author card."""
+    a = AUTHORS.get(p["author"])
+    name = _html.escape(p["author"])
+    dates = '<time datetime="%s">%s</time>' % (p["date"], nice_date(p["date"]))
+    if p.get("updated") and p["updated"] != p["date"]:
+        dates += '<span class="sep">&middot;</span><span>Updated <time datetime="%s">%s</time></span>' % (p["updated"], nice_date(p["updated"]))
+    if not a:
+        top = '<span>By %s</span><span class="sep">&middot;</span>%s' % (name, dates)
+        return top, ""
+    top = ('<img class="post-avatar" src="%s" alt="" width="32" height="32">'
+           '<span>By <a href="/our-team">%s</a></span><span class="sep">&middot;</span>%s') % (a["photo"], name, dates)
+    card = ('<aside class="author-card"><img src="%s" alt="%s" width="64" height="64" loading="lazy">'
+            '<div><div class="author-name">%s</div><div class="author-title">%s</div><p>%s</p></div></aside>'
+            ) % (a["photo"], name, name, _html.escape(a["title"]), _html.escape(a["bio"]))
+    return top, card
+
+
 def post_ld(p):
     """BlogPosting search markup: author, dates, image, and the publisher."""
     import json
     author = {"@type": "Person", "name": p["author"]}
-    if p["author"] in ("Hazen Stevens", "Hannah Stevens"):
-        author["jobTitle"] = "Pastor, GateCity Buckhead"
+    if p["author"] in AUTHORS:
+        a = AUTHORS[p["author"]]
+        author["jobTitle"] = a["title"]
         author["url"] = "https://gatecitybuckhead.com/our-team"
+        author["image"] = BASE + a["photo"]
+        author["description"] = a["bio"]
     ld = {"@context": "https://schema.org", "@type": "BlogPosting",
           "headline": p["title"][:110],
           "description": p.get("description", ""),

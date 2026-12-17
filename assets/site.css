@@ -260,6 +260,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.68);padding:clamp(56px,7vw,
 .post-head h1{font-size:clamp(30px,5vw,60px);line-height:1.04;max-width:18ch}
 .post-meta{margin-top:22px;font-size:15px;color:rgba(255,255,255,.78);display:flex;gap:10px;flex-wrap:wrap}
 .post-meta .sep{opacity:.5}
+.post-meta{align-items:center}
+.post-meta a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.post-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid rgba(255,255,255,.35)}
+.author-card{display:flex;gap:16px;align-items:flex-start;margin:44px 0 8px;padding-top:24px;border-top:1px solid rgba(0,0,0,.12)}
+.author-card img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:none}
+.author-card .author-name{font-weight:700;font-size:16px}
+.author-card .author-title{font-size:14px;color:var(--muted,#5b6660);margin-top:2px}
+.author-card p{font-size:15px;line-height:1.55;margin:8px 0 0;color:var(--muted,#5b6660)}
 @media (max-width:700px){.post-head{padding-bottom:175px}}
 .post-cover{margin-top:clamp(-130px,-15vw,-200px);position:relative;z-index:2}
 .post-cover img{width:100%;height:auto;max-width:980px;margin:0 auto;display:block;border-radius:8px;box-shadow:0 24px 60px -20px rgba(14,26,19,.45);aspect-ratio:16/9;object-fit:cover}

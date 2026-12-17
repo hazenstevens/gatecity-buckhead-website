@@ -3,11 +3,7 @@
     <div class="wrap narrow">
       <div class="post-crumb"><a href="/blog/">&larr; Blog</a>{{POST_SHELF}}</div>
       <h1>{{POST_TITLE}}</h1>
-      <div class="post-meta">
-        <span>By {{POST_AUTHOR}}</span>
-        <span class="sep">&middot;</span>
-        <time datetime="{{POST_ISO}}">{{POST_DATE}}</time>
-      </div>
+      <div class="post-meta">{{POST_BYLINE}}</div>
     </div>
   </div>
 
@@ -18,6 +14,8 @@
   <div class="wrap narrow post-body prose">
 {{POST_BODY}}
   </div>
+
+  <div class="wrap narrow">{{POST_AUTHOR_CARD}}</div>
 
   <div class="wrap narrow post-foot">
     <div class="post-share">
