@@ -261,6 +261,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.68);padding:clamp(56px,7vw,
 .post-meta{margin-top:22px;font-size:15px;color:rgba(255,255,255,.78);display:flex;gap:10px;flex-wrap:wrap}
 .post-meta .sep{opacity:.5}
 .post-meta{align-items:center}
+.post-meta .upd{white-space:nowrap}
+.post-meta .upd .sep{margin-right:6px}
 .post-meta a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 .post-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid rgba(255,255,255,.35)}
 .author-card{display:flex;gap:16px;align-items:flex-start;margin:44px 0 8px;padding-top:24px;border-top:1px solid rgba(0,0,0,.12)}

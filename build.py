@@ -969,7 +969,7 @@ AUTHORS = {
     "Hannah Stevens": {
         "photo": "/assets/img/team/hannah.jpg",
         "title": "Co-Pastor, GateCity Buckhead",
-        "bio": "Hannah Stevens is Co-Pastor of GateCity Buckhead in Atlanta, where she leads spiritual formation and small groups. She is the author of The Surrendered Mind and co-author of Conversations.",
+        "bio": "",  # waiting on Hannah's OK; card stays hidden while empty
     },
 }
 
@@ -999,7 +999,12 @@ QA_POSTS = {
     "what-is-speaking-in-tongues": "What is speaking in tongues?",
     "what-is-the-gospel": "What is the gospel?",
     "what-is-worship": "What is worship?",
-    "what-does-selah-mean": "What does selah mean?",  # preview: answer-first opening (Dec 17)
+    "what-does-selah-mean": "What does selah mean?",
+    "what-does-amen-mean": "What does amen mean?",
+    "what-does-hallelujah-mean": "What does hallelujah mean?",
+    "what-does-hosanna-mean": "What does hosanna mean?",
+    "the-towel-before-the-title-understanding-the-five-fold-ministry": "What is the five-fold ministry?",
+    "types-of-prayer": "What are the types of prayer?",
 }
 
 
@@ -1030,12 +1035,14 @@ def author_bits(p):
     name = _html.escape(p["author"])
     dates = '<time datetime="%s">%s</time>' % (p["date"], nice_date(p["date"]))
     if p.get("updated") and p["updated"] != p["date"]:
-        dates += '<span class="sep">&middot;</span><span>Updated <time datetime="%s">%s</time></span>' % (p["updated"], nice_date(p["updated"]))
+        dates += '<span class="upd"><span class="sep">&middot;</span> Updated <time datetime="%s">%s</time></span>' % (p["updated"], nice_date(p["updated"]))
     if not a:
         top = '<span>By %s</span><span class="sep">&middot;</span>%s' % (name, dates)
         return top, ""
     top = ('<img class="post-avatar" src="%s" alt="" width="32" height="32">'
            '<span>By <a href="/our-team">%s</a></span><span class="sep">&middot;</span>%s') % (a["photo"], name, dates)
+    if not a.get("bio"):
+        return top, ""
     card = ('<aside class="author-card"><img src="%s" alt="%s" width="64" height="64" loading="lazy">'
             '<div><div class="author-name">%s</div><div class="author-title">%s</div><p>%s</p></div></aside>'
             ) % (a["photo"], name, name, _html.escape(a["title"]), _html.escape(a["bio"]))
@@ -1051,7 +1058,8 @@ def post_ld(p):
         author["jobTitle"] = a["title"]
         author["url"] = "https://gatecitybuckhead.com/our-team"
         author["image"] = BASE + a["photo"]
-        author["description"] = a["bio"]
+        if a.get("bio"):
+            author["description"] = a["bio"]
     ld = {"@context": "https://schema.org", "@type": "BlogPosting",
           "headline": p["title"][:110],
           "description": p.get("description", ""),
