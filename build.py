@@ -991,7 +991,7 @@ AUTHORS = {
     "Hazen Stevens": {
         "photo": "/assets/img/team/hazen.jpg",
         "title": "Lead Pastor, GateCity Buckhead",
-        "bio": "Hazen Stevens is the Lead Pastor of GateCity Buckhead in Atlanta, which he leads with his wife, Hannah. He has served in ministry for about 20 years, has written books including Manifest, Conversations and Transformed, and is completing a master's at Asbury Theological Seminary.",
+        "bio": "Hazen Stevens is a pastor, church planter and disciple-maker with more than two decades of Spirit-led ministry, from jail cells and citywide prayer movements to mission fields around the world. He is the Lead Pastor of GateCity Buckhead, a multiplying church in Atlanta devoted to making disciples from the neighborhood to the nations, which he leads with his wife, Hannah. He has written books including Culture of Hunger, Manifest, Conversations and Transformed, and is completing a master's at Asbury Theological Seminary. Hazen and Hannah are raising four children in Atlanta.",
     },
     "Hannah Stevens": {
         "photo": "/assets/img/team/hannah.jpg",

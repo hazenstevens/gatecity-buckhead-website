@@ -197,6 +197,43 @@ QUESTIONS = [
         "series": "transformed",
         "book": ("Transformed", "transformed", "AMZ_TRANSFORMED", "How encountering Jesus leads to radical, lasting change, including the chapter Forgiveness Transforms."),
     },
+    {
+        "slug": "what-does-the-bible-say-about-the-end-times",
+        "q": "What Does the Bible Say About the End Times?",
+        "nav": "The end times",
+        "desc": "What the Bible says about the end times: the signs, the great tribulation, the Antichrist, the rapture at the last trumpet, the thousand-year reign of Jesus, and God's promises to Israel.",
+        "answer": "The Bible teaches that Jesus will return bodily and visibly to the earth. Before He comes, the world will see rising birth pains, a final seven years, the Antichrist and a great tribulation. At the last trumpet Jesus gathers His people, defeats the Antichrist, rescues Israel and reigns on the earth for a thousand years. The goal is not fear or date-setting. It is readiness.",
+        "video": "w51OLZvp-hc",
+        "video_title": "Messiah, Part 3: God in the Flesh Will Come Again",
+        "body": """
+<h2>Is the end near?</h2>
+<p>Jesus said no one knows the day or the hour, but He gave clear signs: deception, wars, famines, earthquakes, Israel regathered and the gospel reaching every nation. He called them birth pains (Matthew 24:8). They grow stronger and closer together before the end.</p>
+<p>Read more: <a href="/blog/signs-of-the-end-times">Is the End Near? Signs of the End Times in the Bible</a></p>
+
+<h2>Who is the Antichrist?</h2>
+<p>A real, future world ruler who makes a covenant, breaks it, sets himself up in God's temple and persecutes the saints and Israel for three and a half years. Jesus destroys him at His coming (2 Thessalonians 2:3-8).</p>
+<p>Read more: <a href="/blog/who-is-the-antichrist">Who Is the Antichrist?</a></p>
+
+<h2>What is the rapture, and when does it happen?</h2>
+<p>The rapture is the moment Jesus gathers all His people at once, the dead raised and the living changed. Jesus placed the gathering after the tribulation, Paul called it the last trumpet, and Revelation names the seventh trumpet (Matthew 24:29-31; 1 Corinthians 15:52; Revelation 11:15).</p>
+<p>Read more: <a href="/blog/what-is-the-rapture">What Is the Rapture? Meeting Jesus at the Last Trumpet</a></p>
+
+<h2>What is the millennium?</h2>
+<p>After He returns, Jesus reigns on the earth from Jerusalem for a thousand years, with His saints reigning with Him (Revelation 20:4). The promises of the prophets are kept in real history.</p>
+<p>Read more: <a href="/blog/what-is-the-millennium">What Is the Millennium?</a></p>
+
+<h2>What happens to Israel?</h2>
+<p>God has not rejected Israel. After a final time of trouble, Israel turns to Jesus as Messiah, and "all Israel will be saved" (Romans 11:26).</p>
+<p>Read more: <a href="/blog/israel-in-the-end-times">What Happens to Israel in the End Times?</a></p>
+
+<h2>How do we read Bible prophecy?</h2>
+<p>Many prophecies came true in the prophet's own day and point to a fuller fulfillment still to come, like a near mountain peak with a higher one behind it.</p>
+<p>Read more: <a href="/blog/near-and-far-prophecy">What Is Near and Far Prophecy?</a> and <a href="/blog/left-behind-or-stepping-up-biblical-end-times">Left Behind or Stepping Up?</a></p>
+""",
+        "prayer": "Lord Jesus, I want to be ready when You come. Keep me from deception and from fear. Fill my lamp with oil, teach me to watch and pray, and use my life to bring others to You before that Day. Come, Lord Jesus. Amen.",
+        "series": "messiah",
+        "book": None,
+    },
 ]
 
 
@@ -213,6 +250,10 @@ BLOG_QUESTIONS = [
         ("What is grace?", "what-is-grace"),
         ("What is sin?", "what-is-sin"),
         ("What happens when you die?", "what-happens-when-you-die"),
+        ("Who is Jesus?", "who-is-jesus"),
+        ("Is Jesus God?", "is-jesus-god"),
+        ("Is God real?", "is-god-real"),
+        ("What is the Nicene Creed?", "what-is-the-nicene-creed"),
     ]),
     ("The Holy Spirit", [
         ("Is the Holy Spirit a person?", "is-the-holy-spirit-a-person"),
@@ -232,6 +273,22 @@ BLOG_QUESTIONS = [
         ("How do I pray for my daughter?", "how-to-pray-for-your-daughter"),
         ("What is corporate prayer?", "what-is-corporate-prayer"),
         ("How do I fast biblically?", "how-to-fast-biblically"),
+        ("What is prayer and fasting?", "prayer-and-fasting"),
+        ("How do I pray for my husband?", "how-to-pray-for-your-husband"),
+        ("How do I pray for my wife?", "how-to-pray-for-your-wife"),
+        ("How do I pray for my family?", "how-to-pray-for-your-family"),
+        ("How do I pray for a prodigal child?", "how-to-pray-for-a-prodigal-child"),
+        ("How do I pray for my church?", "how-to-pray-for-your-church"),
+        ("How do I pray for my legacy?", "how-to-pray-for-your-legacy"),
+    ]),
+    ("The Bible and the end times", [
+        ("How do I start reading the Bible?", "how-to-read-the-bible"),
+        ("What is near and far prophecy?", "near-and-far-prophecy"),
+        ("Is the end near?", "signs-of-the-end-times"),
+        ("What is the rapture?", "what-is-the-rapture"),
+        ("Who is the Antichrist?", "who-is-the-antichrist"),
+        ("What is the millennium?", "what-is-the-millennium"),
+        ("What happens to Israel in the end times?", "israel-in-the-end-times"),
     ]),
     ("Worship and Bible words", [
         ("What is worship?", "what-is-worship"),
