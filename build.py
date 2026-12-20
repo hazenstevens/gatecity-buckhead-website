@@ -137,6 +137,7 @@ ADS_CONVERSIONS = {
     "thanks":         "SsYGCOeizbEdEMmwko9F",   # Email signup (GCB Weekly)
     "christmas-thanks": "MH_aCKPD4bsdEMmwko9F",   # Christmas Eve registration (Nov 19, 2026)
     "gifts-thanks":   "2845CIDkn70dEMmwko9F",   # Spiritual Gifts Assessment full results requested (Nov 22, 2026)
+    "wwj-thanks":     "-fBfCNHOpL0dEMmwko9F",   # Walk with Jesus Assessment full results requested (moved here Dec 20, 2026)
 }
 
 
@@ -153,6 +154,7 @@ GA4_PAGE_EVENTS = {
     "thanks":           "email_signup",
     "christmas-thanks": "christmas_eve_registration",
     "gifts-thanks":     "gifts_assessment_complete",   # Spiritual Gifts Assessment: full results requested (Nov 22, 2026)
+    "wwj-thanks":       "walk_assessment_complete",    # Walk with Jesus Assessment: full results requested (Dec 20, 2026)
 }
 
 
@@ -222,7 +224,7 @@ SCHEMA = """<script type="application/ld+json">{"@context": "https://schema.org"
 PAGE_OG = {
     "cfk-printables": "/assets/cfk/cfk-share.jpg",  # Halima 11/21: own preview, not the main-page hero
 }
-NOINDEX = ("404", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
+NOINDEX = ("404", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks", "wwj-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
 
 # Vision (5-4-3-2-1) video on /our-mission. Paste the YouTube video ID
 # (the part after watch?v=). Blank = the video section is hidden.
@@ -430,6 +432,7 @@ PAGES = {
     "cohort":            ("cohort.html",                    "Digital Discipleship Cohort | GateCity Buckhead", "Walk with Jesus daily and grow closer to Him than ever before. An online discipleship cohort from GateCity Buckhead: community, prayer, and simple weekly rhythms. Next cohort starts January 10, 2027.", True),
     "spiritual-gifts-assessment": ("spiritual-gifts-assessment/index.html", "Free Spiritual Gifts Assessment: What Are My Spiritual Gifts? | GateCity Buckhead", "A free spiritual gifts test in three parts: Romans 12, 1 Corinthians 12 and Ephesians 4. See your top two gifts in about 10 minutes, then get your full results by email.", True),
     "gifts-thanks":      ("spiritual-gifts-assessment/thanks.html", "Your Spiritual Gifts Results Are on the Way | GateCity Buckhead", "Thanks for taking the GateCity Buckhead Spiritual Gifts Assessment.", True),
+    "wwj-thanks":        ("assessment/thanks.html",        "Your Walk with Jesus Results Are on the Way | GateCity Buckhead", "Thanks for taking the GateCity Buckhead Walk with Jesus Assessment.", True),
     "assessment":        ("assessment/index.html",         "Your Walk with Jesus Assessment | GateCity Buckhead", "A free, private snapshot of where you are in your walk with Jesus, with personal growth recommendations.", True),
     "next-step":         ("next-step/index.html",           "You Finished the Plan | GateCity Buckhead", "You finished a GateCity Buckhead Bible plan. Take the next step with the free Walk with Jesus Assessment.", True),
     "webinar-thanks":    ("cohort/thanks.html",             "You're Registered | GateCity Buckhead",  "Thanks for registering for Your Walk with Jesus Webinar.", True),

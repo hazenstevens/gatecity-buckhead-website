@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="eyebrow on-dark">Your Walk with Jesus Assessment</div>
     <h1>Where are you in your walk with Jesus?</h1>
-    <p class="lede">A short, private snapshot of where you are today in prayer, the Word, life in the Spirit, serving, generosity, and sharing your faith. It takes less than 10 minutes. There are no right or wrong answers, and your results are just for you, with a few growth recommendations to bring into Your Walk with Jesus Webinar.</p>
+    <p class="lede">A short, private snapshot of where you are today in prayer, the Word, life in the Spirit, serving, generosity, and sharing your faith. It takes less than 10 minutes. There are no right or wrong answers. You will see your snapshot right away, and we will email you your full results with personal next steps.</p>
   </div>
 </div>
 
@@ -153,7 +153,7 @@
 
   function render(){
     if(state.i<0) return renderStart();
-    if(state.i>=SECTIONS.length) return renderResults();
+    if(state.i>=SECTIONS.length) return renderSnapshot();
     var s=SECTIONS[state.i], pct=Math.round(state.i/SECTIONS.length*100);
     var h='<div class="as-progress"><i style="width:'+pct+'%"></i></div><div class="as-step">Part '+(state.i+1)+' of '+SECTIONS.length+'</div><h2 class="as-h">'+s.name+'</h2><p class="as-intro">'+s.intro+'</p>';
     s.qs.forEach(function(q){
@@ -177,23 +177,15 @@
       var miss=s.qs.filter(function(q){return state.a[q.id]===undefined;});
       if(miss.length){document.getElementById('as-err').textContent='Please answer every question in this part.';document.getElementById('q-'+miss[0].id).scrollIntoView({behavior:'smooth',block:'center'});return;}
       state.i++;persist();
-      if(state.i>=SECTIONS.length) submit(); else {render();scrollTop();}
+      render();scrollTop();
     };
   }
 
   function renderStart(){
-    var w=state.who;
-    app.innerHTML='<h2 class="as-h">Let\'s get started</h2><p class="as-intro">Six short parts, about 30 questions. Answer honestly, based on your life right now, not where you hope to be. Then you\'ll see your snapshot and a few personal growth recommendations.</p>'+
-      '<form id="as-start" class="visit-form" novalidate><div class="vf-row"><label>First name<input name="first" autocomplete="given-name" required maxlength="80" value="'+esc(w.first||'')+'"></label><label><span>Last name <span class="opt">(optional)</span></span><input name="last" autocomplete="family-name" maxlength="80" value="'+esc(w.last||'')+'"></label></div>'+
-      '<label>Email<input name="email" type="email" autocomplete="email" required maxlength="200" value="'+esc(w.email||'')+'"></label>'+
-      '<p class="vf-fine" style="margin:0">Your answers are private. Pastors Hazen and Hannah use them only to understand how to serve you and the group. <a href="/privacy">Privacy policy</a>.</p>'+
-      '<p class="as-err" id="as-err" role="alert"></p><div><button class="btn btn-primary" type="submit">Start the Assessment <span class="arrow">&rarr;</span></button></div></form>';
-    document.getElementById('as-start').onsubmit=function(e){
-      e.preventDefault(); var f=e.target, first=f.first.value.trim(), email=f.email.value.trim();
-      if(!first) return document.getElementById('as-err').textContent='Please add your first name.';
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return document.getElementById('as-err').textContent='Please add a valid email address.';
-      state.who={first:first,last:f.last.value.trim(),email:email}; state.i=0; persist(); render(); scrollTop();
-    };
+    app.innerHTML='<h2 class="as-h">Let\'s get started</h2><p class="as-intro">Six short parts, about 30 questions. Answer honestly, based on your life right now, not where you hope to be. You\'ll see your snapshot at the end, and we\'ll email you your full results with personal next steps.</p>'+
+      '<p class="vf-fine" style="margin:0 0 18px">Your answers are private. Pastors Hazen and Hannah use them only to understand how to serve you. <a href="/privacy">Privacy policy</a>.</p>'+
+      '<div><button class="btn btn-primary" type="button" id="as-begin">Start the Assessment <span class="arrow">&rarr;</span></button></div>';
+    document.getElementById('as-begin').onclick=function(){state.i=0;persist();render();scrollTop();};
   }
 
   function scores(){
@@ -212,33 +204,62 @@
     return out;
   }
 
-  function submit(){
-    app.innerHTML='<p class="as-intro">Putting your snapshot together...</p>';
-    var sc=scores(), named={};
-    SECTIONS.forEach(function(s){s.qs.forEach(function(q){var v=state.a[q.id]; named[q.id]=(q.t==='c'||q.t==='n')?q.o[+v][0]:+v;});});
-    fetch(SB+'/rest/v1/rpc/wwj_assessment_submit',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({p_first:state.who.first,p_last:state.who.last,p_email:state.who.email,p_answers:named,p_scores:sc,p_source:(document.referrer||'').slice(0,150)+' | '+location.search.slice(0,140)})})
-      .catch(function(){}).then(function(){
-        var lines=[], qa=[], nm=function(id){return SECTIONS.filter(function(x){return x.id===id;})[0].name;};
+  function ev(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}}
+
+  // End of the assessment (Dec 20, 2026): snapshot on screen, full results by email (same flow as the
+  // Spiritual Gifts Assessment). The thank-you page fires walk_assessment_complete and the Ads conversion.
+  function renderSnapshot(){
+    var sc=scores(), ids=SECTIONS.map(function(s){return s.id;});
+    var sorted=ids.slice().sort(function(a,b){return sc[b].avg-sc[a].avg;});
+    var name=function(id){return SECTIONS.filter(function(s){return s.id===id;})[0].name;};
+    var strong=sorted[0], grow=sorted[sorted.length-1];
+    ev('walk_assessment_snapshot',{strong:strong,focus:grow});
+    var h='<div class="as-res-top"><div class="eyebrow on-dark">Your Walk with Jesus Snapshot</div><h2>Where you\'re strong: '+esc(name(strong))+'. Where to focus next: '+esc(name(grow))+'.</h2>'+
+      '<p>Psalm 1 describes a life with God like "a tree planted by streams of water that yields its fruit in its season." Wherever you are today, that is where God meets you, and growth happens one step at a time.</p></div>';
+    SECTIONS.forEach(function(s){var st=sc[s.id].stage;
+      h+='<div class="as-card"><div class="as-card-h"><h3>'+esc(s.name)+'</h3><span class="as-stage st-'+(st+1)+'">'+STAGES[st]+'</span></div><div class="as-bar"><i style="width:'+Math.round(sc[s.id].avg/5*100)+'%"></i></div></div>';});
+    h+='<div class="gs-lock as-card" style="background:var(--paper-2);border:0;padding-bottom:16px"><strong>Your full results are ready.</strong> Get them by email, free:<ul style="margin-top:8px"><li>What your stage in each practice means</li><li>A word of encouragement for each one</li><li>Two personal next steps for each practice</li><li>Your strongest practice and the one to focus on next</li><li>How to bring this into Your Walk with Jesus Webinar</li></ul></div>';
+    h+='<form class="visit-form" id="as-form" novalidate style="margin-top:8px"><h3>Email me my full results</h3>'+
+      '<div class="vf-row"><label>First name<input name="first" autocomplete="given-name" required maxlength="80"></label><label><span>Last name <span class="opt">(optional)</span></span><input name="last" autocomplete="family-name" maxlength="80"></label></div>'+
+      '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"></label>'+
+      '<label style="position:absolute;left:-9999px" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>'+
+      '<label class="gs-check" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" checked required style="width:auto;margin-top:4px"><span>Email me my results and add me to the GateCity Buckhead email list for teaching and updates. Unsubscribe anytime.</span></label>'+
+      '<p class="vf-fine" style="margin:0"><a href="/privacy">Privacy policy</a></p>'+
+      '<p class="as-err" id="as-err" role="alert"></p><div class="as-nav"><button class="btn btn-outline" id="as-back" type="button">Back</button><button class="btn btn-primary" type="submit" id="as-send">Email My Full Results <span class="arrow">&rarr;</span></button></div></form>';
+    app.innerHTML=h;
+    document.getElementById('as-back').onclick=function(){state.i=SECTIONS.length-1;persist();render();scrollTop();};
+    document.getElementById('as-form').onsubmit=function(e){
+      e.preventDefault(); var f=e.target, err=document.getElementById('as-err'), btn=document.getElementById('as-send');
+      if(f.website.value) return;
+      var first=f.first.value.trim(), last=f.last.value.trim(), email=f.email.value.trim();
+      if(!first) return err.textContent='Please add your first name.';
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return err.textContent='Please add a valid email address.';
+      if(!f.consent.checked) return err.textContent='Please check the box so we can email your results.';
+      err.textContent=''; btn.disabled=true; btn.textContent='Sending...';
+      var named={};
+      SECTIONS.forEach(function(s){s.qs.forEach(function(q){var v=state.a[q.id]; named[q.id]=(q.t==='c'||q.t==='n')?q.o[+v][0]:+v;});});
+      var src=(document.referrer||'').slice(0,150)+' | '+location.search.slice(0,140);
+      fetch(SB+'/rest/v1/rpc/wwj_assessment_submit',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_first:first,p_last:last,p_email:email,p_answers:named,p_scores:sc,p_consent:true,p_source:src})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok) throw new Error(j&&j.message||'Something went wrong. Please try again.'); return j;});})
+      .then(function(id){
+        var sendIt=fetch('/api/wwj-results',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id}),keepalive:true}).catch(function(){});
+        var lines=[], qa=[];
         SECTIONS.forEach(function(s){lines.push(s.name+': '+STAGES[sc[s.id].stage]+' ('+sc[s.id].avg.toFixed(1)+' of 5)');
           qa.push('-- '+s.name+' --'); s.qs.forEach(function(q){qa.push(q.q+'  =>  '+(typeof named[q.id]==='number'?named[q.id]+' ('+SCALE[named[q.id]-1]+')':named[q.id]));});});
-        var ids=SECTIONS.map(function(s){return s.id;}).sort(function(a,b){return sc[b].avg-sc[a].avg;});
-        var body=new URLSearchParams({'form-name':'wwj-assessment',name:(state.who.first+' '+(state.who.last||'')).trim(),email:state.who.email,
-          snapshot:'Strongest: '+nm(ids[0])+'. Focus next: '+nm(ids[ids.length-1])+'.',results:lines.join('\n'),answers:qa.join('\n')});
-        return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).catch(function(){});
-      }).then(function(){renderResults();scrollTop();assessDone();});
-  }
-
-  // Finished the assessment = conversion (Nov 22, 2026). The results screen is the thanks state:
-  // GA4 key event walk_assessment_complete + Google Ads conversion, with enhanced conversion data.
-  function assessDone(){
-    try{
-      if(!window.gtag) return;
-      var em=String(state.who.email||'').trim().toLowerCase();
-      if(em) gtag('set','user_data',{email:em,address:{first_name:String(state.who.first||'').trim().toLowerCase(),last_name:String(state.who.last||'').trim().toLowerCase()}});
-      gtag('event','walk_assessment_complete',{page_path:location.pathname});
-      var st='{{ASSESS_SEND_TO}}'; if(st) gtag('event','conversion',{send_to:st,value:1.0,currency:'USD'});
-    }catch(e){}
+        var body=new URLSearchParams({'form-name':'wwj-assessment',name:(first+' '+last).trim(),email:email,
+          snapshot:'Strongest: '+name(strong)+'. Focus next: '+name(grow)+'.',results:lines.join('\n'),answers:qa.join('\n')});
+        var notify=fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString(),keepalive:true}).catch(function(){});
+        return Promise.all([sendIt,notify]);
+      })
+      .then(function(){
+        try{sessionStorage.setItem('gcb-ec',JSON.stringify({email:email,first:first,last:last}));
+          sessionStorage.setItem('gcb-wwj',JSON.stringify({first:first,strong:name(strong),focus:name(grow)}));
+          sessionStorage.removeItem('wwj-as');}catch(x){}
+        location.href='/assessment/thanks';
+      })
+      .catch(function(x){err.textContent=x.message||'Something went wrong. Please try again.';btn.disabled=false;btn.innerHTML='Email My Full Results <span class="arrow">&rarr;</span>';});
+    };
   }
 
   function renderResults(){
