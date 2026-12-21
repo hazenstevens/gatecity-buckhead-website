@@ -1007,6 +1007,8 @@ AUTHORS = {
 # The answer is the post's first full paragraph (skipping "Adapted from..." notes), so it
 # always matches what readers see on the page.
 QA_POSTS = {
+    "jars-for-the-oil": "What does the story of the widow's oil mean?",
+    "how-to-grow-spiritually": "How do I grow spiritually?",
     "who-is-jesus": "Who is Jesus?",
     "is-jesus-god": "Is Jesus God?",
     "is-god-real": "Is God real?",
