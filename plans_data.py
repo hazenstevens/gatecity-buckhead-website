@@ -282,7 +282,7 @@ PLANS = [
                    "Gathering empty jars: making room by faith",
                    "Simple habits and relationships the Spirit can fill"],
         "who": "For anyone leading a home, a small group, a team, or a ministry who feels like they are running low.",
-        "blogs": ["how-to-be-filled-with-the-holy-spirit", "do-you-want-the-fire", "what-is-corporate-prayer"],
+        "blogs": ["jars-for-the-oil", "how-to-be-filled-with-the-holy-spirit", "do-you-want-the-fire", "what-is-corporate-prayer"],
     },
     {
         "slug": "learning-to-float", "questions": ["How do I grow spiritually without striving?", "What are spiritual practices and rhythms?", "How do I surrender my growth to God?"], "id": "82095", "days": 9,
@@ -296,7 +296,7 @@ PLANS = [
                    "Knowing the season you are in",
                    "Finding a space to meet with God"],
         "who": "For anyone tired of trying harder who wants to be formed by God's grace.",
-        "blogs": ["selah-shalom-shabbat", "a-quieted-soul", "the-power-of-presence-strength-in-stillness", "costly-surrender-the-wisest-investment"],
+        "blogs": ["how-to-grow-spiritually", "selah-shalom-shabbat", "a-quieted-soul", "the-power-of-presence-strength-in-stillness", "costly-surrender-the-wisest-investment"],
     },
     {
         "slug": "pour-out-your-soul", "questions": ["What can I learn from Hannah in the Bible?", "How do I pray when I am in pain?", "What do I do with a prayer God has not answered yet?"], "id": "82101", "days": 7,
