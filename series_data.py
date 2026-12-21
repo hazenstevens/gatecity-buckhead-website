@@ -30,7 +30,7 @@ SERIES = [
    "by": "Hazen Stevens",
    "desc": "The world says manifest yourself. The Holy Spirit says manifest Jesus. Nine chapters on the person of the Spirit, His fruit and gifts, spiritual self-defense, and the church on mission."
   },
-  "plan": ["preparing-for-outpouring", "seven-seeds-for-flourishing"], "chapters": ["The Holy Spirit Is a Person, Not a Power You Manifest", "He Lives in You", "The Fruit of the Holy Spirit Is Love", "Understanding the Gifts of the Holy Spirit", "Spiritual Mothers: Praying Beyond the Story You Can See", "The Towel Before the Title", "Of One Accord", "Spiritual Self-Defense", "Holy Spirit: Empowering the Church on Mission"],
+  "plan": ["preparing-for-outpouring", "seven-seeds-for-flourishing", "jars-for-the-oil"], "chapters": ["The Holy Spirit Is a Person, Not a Power You Manifest", "He Lives in You", "The Fruit of the Holy Spirit Is Love", "Understanding the Gifts of the Holy Spirit", "Spiritual Mothers: Praying Beyond the Story You Can See", "The Towel Before the Title", "Of One Accord", "Spiritual Self-Defense", "Holy Spirit: Empowering the Church on Mission"],
   "blogs": [
    "walking-in-the-holy-spirit-amp-producing-lovenbsp",
    "understanding-the-gifts-of-the-holy-spirit",
