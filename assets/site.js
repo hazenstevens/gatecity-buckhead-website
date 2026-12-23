@@ -187,7 +187,7 @@ window.__gcbLoad=Date.now();
       var id=th.getAttribute('data-yt-embed');
       var f=document.createElement('div'); f.className='msg-thumb msg-embed';
       var ifr=document.createElement('iframe');
-      ifr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&modestbranding=1&autoplay=1';
+      ifr.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&modestbranding=1&autoplay=1'+(th.dataset.ytStart?'&start='+parseInt(th.dataset.ytStart,10):'')+(th.dataset.ytEnd?'&end='+parseInt(th.dataset.ytEnd,10):'');
       ifr.title=(th.querySelector('img')||{}).alt||'Message';
       ifr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       ifr.setAttribute('allowfullscreen','');

@@ -11,6 +11,9 @@
 import { createHash } from "node:crypto";
 import { resolveMx } from "node:dns/promises";
 const MC_LIST = process.env.MAILCHIMP_LIST_ID || "cdb1521460";
+// Offers with their own Mailchimp tag. The daily offer also enrolls them in our own seven-day sender (Supabase prayer7_enroll, edge function send-series); the PDF tag only records the download.
+const SB = "https://egccpqcdpmvkkgdunpuc.supabase.co", SB_KEY = "sb_publishable_THG77diuxLtHQ_BpN2SvVw_Z2w9XHda";
+const OFFERS = { "prayer7-daily": "7 Days of Prayer - Daily", "prayer7-pdf": "7 Days of Prayer - PDF" };
 const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json" } });
 
 export default async (req) => {
@@ -30,7 +33,11 @@ export default async (req) => {
   const merge = {}; if (b.fname) merge.FNAME = String(b.fname).slice(0, 60);
   const r = await fetch(base, { method: "PUT", headers, body: JSON.stringify({ email_address: email, status_if_new: "subscribed", merge_fields: merge }) });
   if (!r.ok) { const t = await r.json().catch(() => ({})); return json({ error: t.detail || "signup failed" }, 502); }
-  const t = await fetch(base + "/tags", { method: "POST", headers, body: JSON.stringify({ tags: ["Website", "GCB Weekly", "Widest Audience"].map((name) => ({ name, status: "active" })) }) }).catch(() => null);
+  const t = await fetch(base + "/tags", { method: "POST", headers, body: JSON.stringify({ tags: ["Website", "GCB Weekly", "Widest Audience", ...(Object.hasOwn(OFFERS, b.offer) ? [OFFERS[b.offer]] : [])].map((name) => ({ name, status: "active" })) }) }).catch(() => null);
+  if (b.offer === "prayer7-daily") {
+    const e = await fetch(`${SB}/rest/v1/rpc/prayer7_enroll`, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_email: email, p_first: merge.FNAME || null }) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    if (e !== "ok") return json({ error: "enroll failed" }, 502);
+  }
   const m = await r.json().catch(() => ({}));
   return json({ ok: true, list: MC_LIST, status: m.status || null, tags: t ? t.status : 0 });
 };
