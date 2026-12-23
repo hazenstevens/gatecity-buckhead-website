@@ -373,7 +373,58 @@ def _plan_box(pl, eyebrow="Your next step"):
             % (eyebrow, days, H.escape(pl["title"]), H.escape(pl["subtitle"] + ". " + pl["lede"].split(". ")[0].rstrip(".") + "."), pl["url"]))
 
 
+# Printable prayer guides (Dec 23, 2026): one-page PDFs in the Sunday-notes layout, made by
+# tools/make_prayer_pdfs.py. A click on any .pdf link fires devotional_download (a Google Ads conversion).
+PRINTABLES = {
+    "how-to-pray-for-your-daughter": ("Pray these 10 prayers over your daughter.", "Keep all ten Scripture prayers on one page, with a place to write her name. Put it on the fridge, in your Bible or by her bed."),
+    "how-to-pray-for-your-son": ("Pray these 10 prayers over your son.", "Keep all ten Scripture prayers on one page, with a place to write his name. Put it on the fridge, in your Bible or by his bed."),
+    "how-to-pray-for-your-family": ("Pray these 10 prayers over your home.", "Keep all ten prayers for your family on one page. Put it on the fridge and pray one together tonight."),
+    "how-to-pray-for-your-husband": ("Pray these 10 prayers for your husband.", "Keep all ten prayers on one page you can tuck in your Bible and come back to."),
+    "how-to-pray-for-your-wife": ("Pray these 10 prayers for your wife.", "Keep all ten prayers on one page you can tuck in your Bible and come back to."),
+    "how-to-pray-for-your-church": ("Pray these 8 prayers for your church.", "Keep all eight prayers for your pastors and people on one page, for your own prayer time or your small group."),
+    "how-to-pray-for-your-legacy": ("Pray for the generations after you.", "Keep all seven prayers on one page, with a place to write the names you are praying for."),
+    "how-to-pray-for-a-prodigal-child": ("Keep praying. Take this page with you.", "All seven prayers for a child who is far from God, on one page, with a place to write their name."),
+    "what-is-worship": ("Five steps for worship at home.", "Keep the five steps for entering God's presence on one page, for your own time with Him."),
+}
+
+
+def printable_href(slug):
+    f = "assets/pdf/prayers/%s-printable.pdf" % slug
+    assert os.path.exists(os.path.join(ROOT, f)), f
+    return "/" + f
+
+
+def printable_btn(slug, label, cls="btn-primary"):
+    return ('<a class="btn %s" href="%s" target="_blank" rel="noopener">%s <span class="arrow">&darr;</span></a>' % (cls, printable_href(slug), label))
+
+
+def printable_box(p):
+    """Top-of-post box: the printable first, the matching Bible plan as the second button."""
+    import re as _re
+    slug = p["slug"]
+    head, text = PRINTABLES[slug]
+    plan = _re.search(r'<a class="btn btn-primary" (href="https://[^"]*bible\.com/[^"]*"[^>]*)>', matched_step_html(p))
+    second = '<a class="btn btn-outline" %s>Start the Free Bible Plan <span class="arrow">&rarr;</span></a>' % plan.group(1) if plan else ""
+    return ('<aside class="mid-cta next-step"><div class="eyebrow">Free printable &middot; One page</div><h3>%s</h3><p>%s</p>'
+            '<div class="btn-row">%s%s</div></aside>\n' % (head, text, printable_btn(slug, "Download the Free PDF"), second))
+
+
+def with_printable(p, body):
+    """A second download button where the prayers end."""
+    if p["slug"] not in PRINTABLES:
+        return body
+    row = '\n<div class="btn-row" style="margin:28px 0">%s</div>\n' % printable_btn(p["slug"], "Download These Prayers (PDF)" if p["slug"] != "what-is-worship" else "Download the Five Steps (PDF)")
+    for mark, after in (("</ol>", True), ("<h2>Make It a Family Rhythm</h2>", False), ("<h3>Worship Is a Way of Life</h3>", False)):
+        if body.count(mark) == 1:
+            return body.replace(mark, mark + row if after else row + mark)
+    raise AssertionError("no place for the printable button: " + p["slug"])
+
+
 def next_step_html(p):
+    return printable_box(p) if p["slug"] in PRINTABLES else matched_step_html(p)
+
+
+def matched_step_html(p):
     from plans_data import PLANS
     slug = p["slug"]
     shelf = (BY_POST.get(slug) or {}).get("slug")
@@ -401,6 +452,7 @@ def next_step_html(p):
 
 
 def with_next_step(p, body):
+    body = with_printable(p, body)
     box = next_step_html(p)
     i = body.find("</p>")
     if not box:
@@ -1518,7 +1570,8 @@ def psalm_pages():
         _days = ("%d days, free" % _pl["days"]) if _pl.get("days") else "Free"
         yv_btn = (f'<div class="btn-row" style="margin-top:16px"><a class="btn btn-primary" href="{_pl["url"]}" target="_blank" rel="noopener">'
                   f'Start the Plan: {H.escape(_pl["title"])} <span class="arrow">&rarr;</span></a></div>'
-                  f'<p style="margin:8px 0 0;font-size:14px;color:var(--ink-soft)">{_days} in the Bible App by YouVersion.</p>')
+                  f'<p style="margin:8px 0 0;font-size:14px;color:var(--ink-soft)">{_days} in the Bible App by YouVersion.</p>'
+                  f'<div class="btn-row" style="margin-top:14px">{printable_btn("psalm-%d" % n, "Download Psalm %d to Pray (Free PDF)" % n, "btn-outline")}</div>')
         h1 = "Psalm %d Meaning: %s" % (n, p["title"])
         verses = "".join('<p><sup>%s</sup> %s</p>' % (v, H.escape(t)) for v, t in web[str(n)])
         body = f"""<div class="pagehead">
@@ -1567,9 +1620,9 @@ def psalm_pages():
         next_ = PSALMS[i + 1] if i + 1 < len(PSALMS) else None
         nav = []
         if prev_:
-            nav.append(f'<a class="btn btn-outline" href="/psalms/psalm-{prev_["n"]}-meaning/"><span class="arrow">&larr;</span> Psalm {prev_["n"]}: {H.escape(prev_["title"])}</a>')
+            nav.append(f'<a class="btn btn-outline" style="white-space:normal;max-width:100%" href="/psalms/psalm-{prev_["n"]}-meaning/"><span class="arrow">&larr;</span> Psalm {prev_["n"]}: {H.escape(prev_["title"])}</a>')
         if next_:
-            nav.append(f'<a class="btn btn-primary" href="/psalms/psalm-{next_["n"]}-meaning/">Psalm {next_["n"]}: {H.escape(next_["title"])} <span class="arrow">&rarr;</span></a>')
+            nav.append(f'<a class="btn btn-primary" style="white-space:normal;max-width:100%" href="/psalms/psalm-{next_["n"]}-meaning/">Psalm {next_["n"]}: {H.escape(next_["title"])} <span class="arrow">&rarr;</span></a>')
         body += f"""
 <section class="tight">
   <div class="wrap narrow post-body prose">
@@ -1580,6 +1633,7 @@ def psalm_pages():
     <p>{H.escape(p['prompt'])}</p>
     <h2>A prayer you can pray</h2>
     <p><em>{H.escape(p['prayer'])}</em></p>
+    <div class="btn-row" style="margin:22px 0">{printable_btn("psalm-%d" % n, "Download This Prayer (PDF)")}</div>
     <h2>Go deeper</h2>
     <ul>{''.join('<li><p>%s</p></li>' % d for d in deeper)}</ul>
     <p><em>Scripture quotations are from the World English Bible (public domain).</em></p>
