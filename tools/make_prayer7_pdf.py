@@ -52,6 +52,7 @@ with sync_playwright() as pw:
 S = "https://gatecitybuckhead.com"; PDF = S + "/assets/pdf/prayers/7-days-of-prayer-for-your-son-or-daughter.pdf"
 SANS = "font-family:Helvetica,Arial,sans-serif;"; SER = "font-family:Georgia,'Times New Roman',serif;"
 EO = os.path.join(ROOT, "emails/prayer7"); os.makedirs(EO, exist_ok=True)
+ASK = '<p style="margin:24px 0 0;padding:18px 0 0;border-top:1px solid #e3dfd0"><strong style="color:#183828">How can I pray for your children?</strong><br>Reply to this email with your prayer request. It comes to me, and I will pray for them.</p>'
 for d in D.DAYS:
     nxt = next((x for x in D.DAYS if x["n"] == d["n"] + 1), None)
     intro = '<p style="margin:0 0 18px">I am so glad you are doing this. Each day for a week, I will send you a short reflection, a Scripture and a prayer for one part of your child&rsquo;s life. Put their name wherever it says &ldquo;my child.&rdquo;</p>' if d["n"] == 1 else ""
@@ -63,7 +64,7 @@ for d in D.DAYS:
      '<tr><td bgcolor="#183828" style="background-color:#183828;padding:28px 32px"><img src="%s/assets/img/logo.png" width="150" alt="GateCity Buckhead" style="display:block;border:0"><p style="%smargin:22px 0 6px;font-size:12px;letter-spacing:2px;font-weight:bold;color:#8fd3b1">7 DAYS OF PRAYER &middot; DAY %d</p><h1 style="%smargin:0;font-size:30px;line-height:1.2;font-weight:normal;color:#F6F1E6">%s</h1></td></tr>'
      '<tr><td style="%sfont-size:16px;line-height:1.65;color:#0E1A13;padding:30px 32px">%s<p style="margin:0">%s</p>'
      '<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="margin:24px 0"><tr><td bgcolor="#F6F1E6" style="background-color:#F6F1E6;border-top:3px solid #1C6E47;padding:20px 22px"><p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;font-weight:bold;color:#1C6E47">SCRIPTURE TO READ</p><p style="%smargin:0 0 8px;font-size:20px;line-height:1.45;font-style:italic;color:#183828">%s</p><p style="margin:0;font-size:14px;font-weight:bold;color:#1C6E47">%s (WEB)</p></td></tr></table>'
-     '<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;font-weight:bold;color:#1C6E47">PRAY OVER YOUR CHILD</p><p style="margin:0">%s</p>%s<p style="margin:24px 0 0">Praying with you,<br>Hazen</p></td></tr>'
+     '<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;font-weight:bold;color:#1C6E47">PRAY OVER YOUR CHILD</p><p style="margin:0">%s</p>%s%s<p style="margin:24px 0 0">Praying with you,<br>Hazen</p></td></tr>'
      '<tr><td style="%sfont-size:12px;line-height:1.6;color:#3D4A42;padding:20px 32px;border-top:1px solid #e3dfd0">You are getting this because you asked for 7 Days of Prayer at gatecitybuckhead.com.<br>GateCity Buckhead | 2890 N Fulton Dr NE, Atlanta, GA 30305<br><a href="{{UNSUB_URL}}" style="color:#1C6E47">Unsubscribe</a></td></tr></table></td></tr></table></body></html>'
-     % (q(d["subject"]), q("A short reflection, a Scripture and a prayer for today."), S, SANS, d["n"], SER, q(d["title"]), SANS, intro, q(d["reflect"]), SER, q(d["verse"]), d["ref"], q(d["prayer"]), close, SANS))
+     % (q(d["subject"]), q("A short reflection, a Scripture and a prayer for today."), S, SANS, d["n"], SER, q(d["title"]), SANS, intro, q(d["reflect"]), SER, q(d["verse"]), d["ref"], q(d["prayer"]), close, ASK, SANS))
     open(os.path.join(EO, "day-%d.html" % d["n"]), "w").write(e)
