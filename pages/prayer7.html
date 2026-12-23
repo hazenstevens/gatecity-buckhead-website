@@ -1,0 +1,44 @@
+<style>
+.p7{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}@media(max-width:820px){.p7{grid-template-columns:1fr}}
+.p7 ul{list-style:none;margin:18px 0 0;padding:0}.p7 li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}.p7 li b{color:var(--green-ink);min-width:52px}
+.p7-form{position:relative;background:#f4efe6;border:1px solid rgba(16,68,49,.14);border-radius:16px;padding:28px}.p7-form label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.p7-form input[type=text],.p7-form input[type=email]{width:100%;padding:14px 16px;border:1px solid rgba(14,26,19,.25);border-radius:10px;font:inherit;background:#fff}
+.p7-form .btn{width:100%;justify-content:center;margin-top:12px;white-space:normal}.p7-form .fine{font-size:14px;color:var(--ink-soft);margin:14px 0 0}.p7-form .m{min-height:1.4em;margin:10px 0 0;font-weight:600}
+</style>
+<div class="pagehead">
+  <div class="wrap">
+    <div class="eyebrow on-dark">Free daily prayer</div>
+    <h1>7 Days of Prayer for Your Son or Daughter.</h1>
+    <p class="lede">A daily prayer over every part of their lives, delivered right to your inbox.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap p7">
+    <form class="p7-form" id="p7-form" novalidate>
+      <h3 style="margin-top:0">Choose how you want it.</h3>
+      <label class="f" for="p7-name">First name</label><input id="p7-name" name="fname" type="text" autocomplete="given-name" maxlength="60">
+      <label class="f" for="p7-email">Email</label><input id="p7-email" name="email" type="email" autocomplete="email" required>
+      <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="hp" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit" value="prayer7-daily">Send Me the Daily Prayer <span class="arrow">&rarr;</span></button>
+      <button class="btn btn-outline" type="submit" value="prayer7-pdf">Get All 7 Days as a PDF <span class="arrow">&darr;</span></button>
+      <p class="m" role="status" aria-live="polite"></p>
+      <p class="fine">You will also get the GCB Weekly, our one email a week. Unsubscribe any time.</p>
+    </form>
+    <div>
+      <h2>Seven days. Seven parts of their life.</h2>
+      <p>This is a daily prayer for your child. Each day has a short reflection from Pastor Hazen Stevens, a key Scripture and a prayer you can pray over them by name. It takes about five minutes.</p>
+      <ul><li><b>Day 1</b><span>Knowing Jesus</span></li><li><b>Day 2</b><span>Wisdom for decisions</span></li><li><b>Day 3</b><span>Kept from temptation and evil</span></li><li><b>Day 4</b><span>Health and welfare</span></li><li><b>Day 5</b><span>Career and provision</span></li><li><b>Day 6</b><span>Future spouse and family</span></li><li><b>Day 7</b><span>The fullness of their calling</span></li></ul>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var f=document.getElementById('p7-form'),m=f.querySelector('.m'),t0=Date.now(),pick='prayer7-daily',E=f.elements;
+f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){pick=b.value;});});
+f.addEventListener('submit',function(e){e.preventDefault();var o=(e.submitter&&e.submitter.value)||pick,em=E.email.value.trim(),fn=E.fname.value.trim(),bs=f.querySelectorAll('button');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please enter a valid email address.';E.email.focus();return;}
+bs.forEach(function(b){b.disabled=true;});m.textContent='One moment...';
+fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,fname:fn,hp:E.hp.value,t:Date.now()-t0,offer:o})})
+.then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(r.status===400&&j.error?j.error:'');});})
+.then(function(){try{sessionStorage.setItem('gcb-ec',JSON.stringify({email:em,first:fn}));}catch(_){}location.href='/7-days-of-prayer/thanks'+(o==='prayer7-pdf'?'?pdf=1':'');})
+.catch(function(x){m.textContent=(x instanceof SyntaxError||x instanceof TypeError||!x.message)?'Something went wrong. Please try again in a minute.':x.message;bs.forEach(function(b){b.disabled=false;});});});})();
+</script>

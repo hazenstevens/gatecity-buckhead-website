@@ -1,0 +1,42 @@
+# 7 Days of Prayer for Your Son or Daughter: one source for the PDF guide and the seven daily emails.
+# Written with Hazen's direction (Dec 23, 2026): a short reflection in his voice, a key Scripture, a prayer.
+# Scripture is the World English Bible (public domain), checked word for word.
+TITLE = "7 Days of Prayer for Your Son or Daughter"
+LINE = "A daily prayer over every part of their lives."
+DAYS = [
+ dict(n=1, area="Knowing Jesus", title="That They Would Know Jesus",
+  subject="Day 1: Pray that they would know Jesus",
+  reflect="I grew up going to church regularly, but I had not yet had an experience with God. That came in my college years, and it changed everything about my life. So when I pray for my own children, I start here. I want them to have good grades, good friends and a good future. But more than all of it, I want them to know Jesus for themselves. Our faith can point them to Him. It can't replace their own. Today, ask God to make Himself real to your child in a way they will never forget.",
+  verse="This is eternal life, that they should know you, the only true God, and him whom you sent, Jesus Christ.", ref="John 17:3",
+  prayer="Father, let my child know You. Let them know Your voice, Your love and Your nearness for themselves. Open their eyes to see Jesus, and give them a faith that is truly their own. If they are far from You today, draw them close. If they already love You, take them deeper. In Jesus' name, amen."),
+ dict(n=2, area="Wisdom for decisions", title="Wisdom for Every Decision",
+  subject="Day 2: Pray for wisdom in every decision",
+  reflect="Our children make decisions all day long that we never see. Who to sit with. What to say. What to look at when nobody else is in the room. As they grow, the decisions get bigger and we have less to do with them. We can't be in every room, but God can. James says He gives wisdom generously, and He doesn't shame anyone for needing it. Ask Him to teach your child to stop and ask before they choose, and to recognize His voice when He answers.",
+  verse="But if any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him.", ref="James 1:5",
+  prayer="Lord, give my child wisdom beyond their years. When they stand in front of a decision, big or small, teach them to ask You first. Give them ears to hear You and courage to do what You say. Surround them with wise voices, and help them see through foolish ones. In Jesus' name, amen."),
+ dict(n=3, area="Kept from temptation and evil", title="Kept From Temptation and Evil",
+  subject="Day 3: Pray that they would be kept from evil",
+  reflect="On the night before the cross, Jesus prayed for His disciples. He didn't ask the Father to take them out of the world. He asked Him to keep them in it. I love that, because it is exactly what a parent needs to pray. We can set limits, and we should. But we can't build a wall high enough to keep every temptation out. What we can do is ask the Father to keep our children, to guard their hearts, and to make them strong when they are tempted.",
+  verse="I pray not that you would take them from the world, but that you would keep them from the evil one.", ref="John 17:15",
+  prayer="Father, keep my child from the evil one. Guard their eyes, their mind, their heart and their body. When temptation comes, show them the way out and give them strength to take it. Bring anything hidden into the light with kindness. And when they fall, let them run to You and not away from You. In Jesus' name, amen."),
+ dict(n=4, area="Health and welfare", title="Health in Body and Soul",
+  subject="Day 4: Pray for their health and well-being",
+  reflect="John wrote to a friend he loved and prayed that he would be healthy in the same way his soul was healthy. He cared about both. So does God. He made your child's body, He knows their thoughts, and He sees what they carry and haven't told you yet. Some of us are praying today for a child who is well. Some of us are praying for a child who is hurting. Bring them to Him just as they are. You can ask boldly, because He loves them even more than you do.",
+  verse="Beloved, I pray that you may prosper in all things and be healthy, even as your soul prospers.", ref="3 John 1:2",
+  prayer="Lord, watch over my child's body, mind and soul. Give them health and strength. Give them rest at night and peace in their thoughts. Where they are hurting, bring healing, and lead us to the right people who can help. Protect them as they come and go, and let their soul be well in You. In Jesus' name, amen."),
+ dict(n=5, area="Career and provision", title="Their Work and Provision",
+  subject="Day 5: Pray for their work and provision",
+  reflect="I was raised around success, and I am grateful for what I was given. I also saw people who had everything and still weren't satisfied. So I pray two things over my children's work. I pray that they would have what they need, and that they would never look to money to be what only God can be. Whether your child is learning to read or starting a new job, you can ask God to give them work that matters, a generous heart, and a deep trust that He is the one who provides.",
+  verse="My God will supply every need of yours according to his riches in glory in Christ Jesus.", ref="Philippians 4:19",
+  prayer="Father, provide for my child all the days of their life. Give them work to do that honors You and serves people. Open the right doors and close the wrong ones. Make them diligent, honest and generous. Teach them to trust You when they have little and to remember You when they have much. In Jesus' name, amen."),
+ dict(n=6, area="Future spouse and family", title="Their Future Spouse and Family",
+  subject="Day 6: Pray for their future family",
+  reflect="It can feel early to pray for your child's marriage. But if God leads them to marry, that person is likely growing up right now, with parents of their own, facing things of their own. You can pray for them today without knowing their name. And if your child is already married, you can pray over that home. Psalm 127 tells us that unless the Lord builds the house, we labor in vain. We can't build that house for them. We can ask the One who builds it.",
+  verse="Unless Yahweh builds the house, they who build it labor in vain.", ref="Psalm 127:1",
+  prayer="Lord, build my child's house. If You are leading them to marriage, prepare them and prepare the one they will marry. Keep them both close to You. Give them a home full of love, forgiveness and prayer. If they are single, let them be whole and full of joy in You. Let their family, whatever it looks like, be a place where Jesus is at home. In Jesus' name, amen."),
+ dict(n=7, area="The fullness of their calling", title="The Fullness of Their Calling",
+  subject="Day 7: Pray for the fullness of their calling",
+  reflect="Your child is God's workmanship. Before you ever held them, He had already prepared good works for them to walk in. That takes the pressure off of us. We don't have to invent a purpose for our children. We get to help them discover the one He has already given. So watch for what makes them come alive. Speak it out loud when you see it. And pray that they would not settle for part of what God has for them, but would walk in all of it, all the days of their life.",
+  verse="For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them.", ref="Ephesians 2:10",
+  prayer="Father, thank You that my child is Your workmanship. Show them who You made them to be. Give them courage to say yes to You, and people who will call out what You have put in them. Let them walk in the fullness of their calling and finish their race with joy. I place them in Your hands again today. In Jesus' name, amen."),
+]

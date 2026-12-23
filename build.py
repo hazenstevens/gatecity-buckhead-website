@@ -134,6 +134,7 @@ ADS_ID = "AW-18553804873"   # Google Ads (Ad Grant account 775-246-8219)
 ADS_CONVERSIONS = {
     "visit-thanks":   "d_47CJmMzbEdEMmwko9F",   # Plan a Visit form
     "webinar-thanks": "bQGJCO7KzbEdEMmwko9F",   # Your Walk with Jesus Webinar registration
+    "prayer7-thanks": "SsYGCOeizbEdEMmwko9F",   # 7 Days of Prayer signup (counts as Email signup)
     "thanks":         "SsYGCOeizbEdEMmwko9F",   # Email signup (GCB Weekly)
     "christmas-thanks": "MH_aCKPD4bsdEMmwko9F",   # Christmas Eve registration (Nov 19, 2026)
     "gifts-thanks":   "2845CIDkn70dEMmwko9F",   # Spiritual Gifts Assessment full results requested (Nov 22, 2026)
@@ -151,6 +152,7 @@ ASSESS_CONV_LABEL = "-fBfCNHOpL0dEMmwko9F"
 GA4_PAGE_EVENTS = {
     "visit-thanks":     "plan_a_visit",
     "webinar-thanks":   "webinar_registration",
+    "prayer7-thanks":   "email_signup",
     "thanks":           "email_signup",
     "christmas-thanks": "christmas_eve_registration",
     "gifts-thanks":     "gifts_assessment_complete",   # Spiritual Gifts Assessment: full results requested (Nov 22, 2026)
@@ -224,7 +226,7 @@ SCHEMA = """<script type="application/ld+json">{"@context": "https://schema.org"
 PAGE_OG = {
     "cfk-printables": "/assets/cfk/cfk-share.jpg",  # Halima 11/21: own preview, not the main-page hero
 }
-NOINDEX = ("404", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks", "wwj-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
+NOINDEX = ("404", "prayer7-thanks", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks", "wwj-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
 
 # Vision (5-4-3-2-1) video on /our-mission. Paste the YouTube video ID
 # (the part after watch?v=). Blank = the video section is hidden.
@@ -494,6 +496,8 @@ PAGES = {
     "mystery-and-majesty": ("mystery-and-majesty/index.html", "Mystery & Majesty: A Free Advent Devotional | GateCity Buckhead", "A free four-week Advent devotional with daily Advent Scripture readings from GateCity Buckhead. Get extra copies on Amazon, read along on YouVersion, and join us for Christmas Eve candlelight on December 24 at 5pm.", True),
     "christmas-thanks":  ("christmas-eve/thanks.html",      "You're All Set for Christmas Eve | GateCity Buckhead", "Thanks for saving your spot at the GateCity Buckhead Christmas Eve candlelight service.", True),
     "visit-thanks":      ("new-here/thanks.html",           "You're All Set | GateCity Buckhead",      "Thanks for planning your visit to GateCity Buckhead. See you Sunday at 11am.", True),
+    "prayer7":           ("7-days-of-prayer/index.html", "7 Days of Prayer for Your Son or Daughter | GateCity Buckhead", "A daily prayer over every part of their lives. Seven days of short reflections, Scripture and prayers for your son or daughter, delivered right to your inbox or as a free PDF guide.", True),
+    "prayer7-thanks":    ("7-days-of-prayer/thanks.html", "Your 7 Days of Prayer | GateCity Buckhead", "Your free prayer guide for your son or daughter.", True),
     "thanks":            ("thanks.html",                    "Thanks for Subscribing | GateCity Buckhead", "You're on the GCB Weekly list.", True),
     "404":               ("404.html",                       "Page Not Found | GateCity Buckhead",      "That page doesn't exist.", True),
 }
@@ -1545,6 +1549,16 @@ PSALM_DEFAULT_PLAN = {127: "family-matters", 128: "family-matters", 131: "the-su
                       132: "gladness-in-god", 134: "gladness-in-god"}   # everything else: where-does-my-help-come-from
 
 
+# Short segments of messages already on YouTube, for Psalms pages with no message of their own (Dec 23, 2026).
+# (video, start second, end second, caption). Times come from the YouTube transcript of Incense & Oil, Part 1.
+_ASCENT_CLIP = ("_88vD2fSZvI", 549, 677, "Watch (2 min): The Songs of Ascent, the songs Jesus grew up singing. Pastor Hazen Stevens")
+PSALM_CLIPS = {n: _ASCENT_CLIP for n in (121, 123, 125, 126, 128, 129, 130, 132)}
+PSALM_CLIPS[120] = ("_88vD2fSZvI", 839, 884, "Watch (1 min): From far from home to the courts of the Lord. Pastor Hazen Stevens")
+PSALM_CLIPS[127] = ("_88vD2fSZvI", 717, 782, "Watch (1 min): Why Psalm 127 sits at the center of the Songs of Ascent. Pastor Hazen Stevens")
+# Full messages that open at the reading of the psalm.
+PSALM_START = {122: 1318, 133: 1022}
+
+
 def psalm_pages():
     """Psalm meaning pages: /psalms/ hub + /psalms/psalm-N-meaning/ (from psalms_data.py).
     First set: the Songs of Ascent, Psalms 120 to 134. Psalm text is the WEB (public domain)."""
@@ -1594,10 +1608,25 @@ def psalm_pages():
 """
         if p.get("video"):
             vid, vt = p["video"]
+            yt_t = "&amp;t=%ds" % PSALM_START[n] if n in PSALM_START else ""
+            yt_s = ' data-yt-start="%d"' % PSALM_START[n] if n in PSALM_START else ""
             body += f"""
 <section class="tight">
   <div class="wrap narrow">
-    <a class="msg-thumb" href="https://www.youtube.com/watch?v={vid}" data-yt-embed="{vid}" target="_blank" rel="noopener">
+    <a class="msg-thumb" href="https://www.youtube.com/watch?v={vid}{yt_t}" data-yt-embed="{vid}"{yt_s} target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="{H.escape(vt)}" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+    <p style="margin-top:10px;font-size:15px;color:var(--muted, #5b6660)">{H.escape(vt)}</p>
+  </div>
+</section>
+"""
+        elif n in PSALM_CLIPS:
+            vid, start, end, vt = PSALM_CLIPS[n]
+            body += f"""
+<section class="tight">
+  <div class="wrap narrow">
+    <a class="msg-thumb" href="https://www.youtube.com/watch?v={vid}&amp;t={start}s" data-yt-embed="{vid}" data-yt-start="{start}" data-yt-end="{end}" target="_blank" rel="noopener">
       <img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="{H.escape(vt)}" loading="lazy">
       <span class="play" aria-hidden="true"></span>
     </a>
