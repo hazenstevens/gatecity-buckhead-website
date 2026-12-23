@@ -411,11 +411,23 @@ def printable_box(p):
             '<div class="btn-row">%s%s</div></aside>\n' % (head, text, printable_btn(slug, "Download the Free PDF"), second))
 
 
+PRAYER7_POSTS = {"how-to-pray-for-your-son": "son", "how-to-pray-for-your-daughter": "daughter"}
+
+
+def prayer7_box(slug):
+    """Link from the son and daughter posts to the 7 Days of Prayer signup page."""
+    return ('<aside class="mid-cta next-step"><div class="eyebrow">Free &middot; Seven days</div><h3>7 Days of Prayer for Your Son or Daughter</h3>'
+            '<p>Get a daily prayer over every part of your %s\'s life, delivered right to your inbox. Each day has a short reflection, a key Scripture and a prayer. Or download all seven days as a PDF.</p>'
+            '<div class="btn-row"><a class="btn btn-primary" href="/7-days-of-prayer/">Start the 7 Days <span class="arrow">&rarr;</span></a></div></aside>\n' % PRAYER7_POSTS[slug])
+
+
 def with_printable(p, body):
     """A second download button where the prayers end."""
     if p["slug"] not in PRINTABLES:
         return body
     row = '\n<div class="btn-row" style="margin:28px 0">%s</div>\n' % printable_btn(p["slug"], "Download These Prayers (PDF)" if p["slug"] != "what-is-worship" else "Download the Five Steps (PDF)")
+    if p["slug"] in PRAYER7_POSTS:
+        row += prayer7_box(p["slug"])
     for mark, after in (("</ol>", True), ("<h2>Make It a Family Rhythm</h2>", False), ("<h3>Worship Is a Way of Life</h3>", False)):
         if body.count(mark) == 1:
             return body.replace(mark, mark + row if after else row + mark)
@@ -1557,6 +1569,9 @@ PSALM_CLIPS[120] = ("_88vD2fSZvI", 839, 884, "Watch (1 min): From far from home 
 PSALM_CLIPS[127] = ("_88vD2fSZvI", 717, 782, "Watch (1 min): Why Psalm 127 sits at the center of the Songs of Ascent. Pastor Hazen Stevens")
 # Full messages that open at the reading of the psalm.
 PSALM_START = {122: 1318, 133: 1022}
+PSALM_CLIPS_LIVE = False   # Held Dec 23, 2026: watch the clips back and get Hazen's yes, then set True
+if not PSALM_CLIPS_LIVE:
+    PSALM_CLIPS, PSALM_START = {}, {}
 
 
 def psalm_pages():
