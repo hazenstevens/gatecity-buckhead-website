@@ -224,9 +224,10 @@ SCHEMA = """<script type="application/ld+json">{"@context": "https://schema.org"
 
 # per-page link-preview image (path from site root); pages not listed use LINKS["OG_IMAGE"]
 PAGE_OG = {
+    "potluck": "/assets/img/potluck/potluck-card.jpg",
     "cfk-printables": "/assets/cfk/cfk-share.jpg",  # Halima 11/21: own preview, not the main-page hero
 }
-NOINDEX = ("404", "prayer7-thanks", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks", "wwj-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
+NOINDEX = ("404", "potluck", "prayer7-thanks", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks", "wwj-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
 
 # Vision (5-4-3-2-1) video on /our-mission. Paste the YouTube video ID
 # (the part after watch?v=). Blank = the video section is hidden.
@@ -504,6 +505,7 @@ PAGES = {
     "fearless":          ("fearless/index.html",            "Struggling With Anxiety? Free Fearless Devotionals | GateCity Buckhead", "Struggling with anxiety? Three free 7-day Christian devotionals for anxiety and fear, 21 short video devotionals, and a message on fearless living from Pastor Hazen Stevens of GateCity Buckhead.", True),
     "christmas-eve":     ("christmas-eve/index.html",       "Christmas Eve Candlelight Service in Atlanta | GateCity Buckhead", "Looking for a Christmas Eve service in Atlanta? Our candlelight service in Buckhead is Thursday, December 24 at 5pm at Atlanta International School, followed by Christmas cookies. Save your spot.", True),
     "mystery-and-majesty": ("mystery-and-majesty/index.html", "Mystery & Majesty: A Free Advent Devotional | GateCity Buckhead", "A free four-week Advent devotional with daily Advent Scripture readings from GateCity Buckhead. Get extra copies on Amazon, read along on YouVersion, and join us for Christmas Eve candlelight on December 24 at 5pm.", True),
+    "potluck":           ("potluck/index.html",              "Church Family Potluck, January 9 | GateCity Buckhead", "Start the new year around the table with your church family. RSVP and tell us what you are bringing.", True),
     "christmas-thanks":  ("christmas-eve/thanks.html",      "You're All Set for Christmas Eve | GateCity Buckhead", "Thanks for saving your spot at the GateCity Buckhead Christmas Eve candlelight service.", True),
     "visit-thanks":      ("new-here/thanks.html",           "You're All Set | GateCity Buckhead",      "Thanks for planning your visit to GateCity Buckhead. See you Sunday at 11am.", True),
     "prayer7":           ("7-days-of-prayer/index.html", "7 Days of Prayer for Your Son or Daughter | GateCity Buckhead", "A daily prayer over every part of their lives. Seven days of short reflections, Scripture and prayers for your son or daughter, delivered right to your inbox or as a free PDF guide.", True),

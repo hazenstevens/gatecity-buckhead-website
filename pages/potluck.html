@@ -1,0 +1,115 @@
+<style>
+.pl-hero{background:#D3D0BF url(/assets/img/potluck/paper.jpg) center/cover;color:#1F1E1B;padding:clamp(112px,14vh,160px) 0 clamp(40px,6vw,72px)}
+.pl-hero .eyebrow{color:#A83E0C}
+.pl-hero img{width:100%;max-width:1000px;height:auto;margin:0 0 30px}
+.pl-hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pl-hero .lede{color:#33312C}
+.pl-when{font-weight:800;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em;margin-bottom:12px}
+.pl-btn{background:#1F1E1B;color:#fff}.pl-btn:hover{background:#C24A10;color:#fff}
+.pl-count{display:flex;align-items:baseline;gap:14px;margin:26px 0 8px}
+.pl-count b{font-size:clamp(48px,8vw,84px);line-height:1;letter-spacing:-.04em;color:#C24A10;font-variant-numeric:tabular-nums}
+.pl-tally{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:22px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.pl-tally li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15.5px}
+.pl-tally b{font-size:22px;font-variant-numeric:tabular-nums}
+.pl-tally li.low b{color:#C24A10}
+#pl-done{display:none;margin-top:32px;border-top:3px solid #F27032;padding-top:26px}
+#pl-done h3{margin-bottom:12px}
+.visit-form textarea{min-height:84px;resize:vertical}
+</style>
+<div class="pl-hero">
+  <div class="wrap">
+    <h1>Church Family Potluck, Saturday, January 9</h1>
+    <img src="/assets/img/potluck/potluck-title.webp" alt="Potluck" width="1000" height="549" fetchpriority="high">
+    <p class="pl-when">Saturday, January 9 &middot; The Stevens&rsquo; home</p>
+    <p class="lede">Start the new year around the table with your church family. Bring a dish, bring the kids, and stay a while. We&rsquo;ll email the start time and address to everyone who RSVPs.</p>
+    <div class="btn-row"><a class="btn pl-btn" href="#rsvp">RSVP and Pick a Dish <span class="arrow">&rarr;</span></a></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap narrow">
+    <div class="eyebrow">What&rsquo;s on the table</div>
+    <h2>See what we still need.</h2>
+    <div class="pl-count" aria-live="polite"><b id="pl-people">0</b><span>people coming so far</span></div>
+    <ul class="pl-tally" id="pl-tally"></ul>
+    <p class="vf-fine" style="margin-top:14px">Not sure what to bring? Pick whatever has the lowest number.</p>
+  </div>
+</section>
+
+<section id="rsvp" class="plan-sec">
+  <div class="wrap narrow">
+    <div class="eyebrow">RSVP</div>
+    <h2>Who&rsquo;s coming, and what are you bringing?</h2>
+    <form id="pl-form" class="visit-form" novalidate>
+      <div class="vf-row">
+        <label>First name<input name="first" autocomplete="given-name" required maxlength="80"></label>
+        <label>Last name<input name="last" autocomplete="family-name" required maxlength="80"></label>
+      </div>
+      <div class="vf-row">
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label><span>Mobile phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      </div>
+      <div class="vf-row">
+        <label>Adults, including you<input name="adults" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+        <label>Kids<input name="kids" type="number" inputmode="numeric" min="0" max="20" value="0"></label>
+      </div>
+      <div class="vf-row">
+        <label>I&rsquo;m bringing a<select name="category" required>
+          <option value="">Choose one</option>
+          <option value="main">Main dish</option>
+          <option value="side">Side dish</option>
+          <option value="salad">Salad or fruit</option>
+          <option value="bread">Bread or rolls</option>
+          <option value="dessert">Dessert</option>
+          <option value="drinks">Drinks or ice</option>
+          <option value="supplies">Plates, cups or napkins</option>
+          <option value="none">Just bringing myself</option>
+        </select></label>
+        <label id="pl-dish"><span>What is it?</span><input name="dish" maxlength="120" placeholder="Baked ziti, serves 10"></label>
+      </div>
+      <label><span>Allergies or anything we should know <span class="opt">(optional)</span></span><textarea name="notes" maxlength="500"></textarea></label>
+      <input type="text" name="website" class="vf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="vf-err" id="pl-err" role="alert"></p>
+      <div class="btn-row"><button class="btn pl-btn" type="submit" id="pl-submit">Send My RSVP <span class="arrow">&rarr;</span></button></div>
+      <p class="vf-fine">Plans change? Send the form again with the same email and we&rsquo;ll use your latest answer. We only use this to plan the potluck. <a href="/privacy">Privacy policy</a>.</p>
+    </form>
+    <div id="pl-done" tabindex="-1">
+      <h3>You&rsquo;re on the list. See you January 9.</h3>
+      <p>We&rsquo;ll email you the start time and address before the potluck. Our new series, Foundations of Revival, begins Sunday, January 3 at 11am at Atlanta International School.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var SB='https://egccpqcdpmvkkgdunpuc.supabase.co/rest/v1/rpc/', KEY='sb_publishable_THG77diuxLtHQ_BpN2SvVw_Z2w9XHda';
+  var CATS=[['main','Main dishes'],['side','Sides'],['salad','Salads, fruit'],['bread','Bread'],['dessert','Desserts'],['drinks','Drinks, ice'],['supplies','Plates, cups']];
+  function rpc(fn,b){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});}
+  function draw(s){
+    document.getElementById('pl-people').textContent=s.people||0;
+    var d=s.dishes||{}, low=Math.min.apply(null,CATS.map(function(c){return d[c[0]]||0;}));
+    document.getElementById('pl-tally').innerHTML=CATS.map(function(c){var n=d[c[0]]||0;return '<li'+(n===low?' class="low"':'')+'><span>'+c[1]+'</span><b>'+n+'</b></li>';}).join('');
+  }
+  function load(){rpc('potluck_summary').then(function(r){return r.ok?r.json():{};}).then(draw).catch(function(){});}
+  draw({}); load();
+  var f=document.getElementById('pl-form'), err=document.getElementById('pl-err'), btn=document.getElementById('pl-submit'), dish=document.getElementById('pl-dish');
+  function v(n){return (f.elements[n].value||'').trim();}
+  f.elements.category.addEventListener('change',function(){dish.style.visibility=v('category')==='none'?'hidden':'visible';});
+  f.addEventListener('submit',async function(e){
+    e.preventDefault(); err.textContent='';
+    if(v('website')) return;
+    if(!v('first')||!v('last')) return err.textContent='Please add your first and last name.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) return err.textContent='Please add a valid email address.';
+    if(!v('category')) return err.textContent='Please choose what you are bringing.';
+    if(v('category')!=='none'&&!v('dish')) return err.textContent='Please tell us what you are bringing.';
+    btn.disabled=true; btn.firstChild.textContent='Sending... ';
+    try{
+      var r=await rpc('potluck_rsvp',{p_first:v('first'),p_last:v('last'),p_email:v('email'),p_phone:v('phone'),p_adults:parseInt(v('adults'),10)||1,p_kids:parseInt(v('kids'),10)||0,p_category:v('category'),p_dish:v('dish'),p_notes:v('notes'),p_source:location.search.slice(0,200)});
+      if(!r.ok){var m=null;try{m=(await r.json()).message;}catch(_){}throw new Error(m||'save');}
+      f.style.display='none'; var done=document.getElementById('pl-done'); done.style.display='block'; done.focus(); load();
+    }catch(ex){
+      btn.disabled=false; btn.firstChild.textContent='Send My RSVP ';
+      err.textContent=(ex.message&&ex.message!=='save'&&ex.message.length<120)?ex.message:'Something went wrong on our end. Please try again, or email info@gatecityatl.com and we will add you.';
+    }
+  });
+})();
+</script>
