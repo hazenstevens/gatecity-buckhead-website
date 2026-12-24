@@ -224,7 +224,7 @@ SCHEMA = """<script type="application/ld+json">{"@context": "https://schema.org"
 
 # per-page link-preview image (path from site root); pages not listed use LINKS["OG_IMAGE"]
 PAGE_OG = {
-    "potluck": "/assets/img/potluck/potluck-card.jpg",
+    "potluck": "/assets/img/potluck/potluck-card-v2.jpg",
     "cfk-printables": "/assets/cfk/cfk-share.jpg",  # Halima 11/21: own preview, not the main-page hero
 }
 NOINDEX = ("404", "potluck", "prayer7-thanks", "next-step", "cfk-printables-holiday", "thanks", "visit-thanks", "webinar-thanks", "christmas-thanks", "gifts-thanks", "wwj-thanks")  # christmas-eve, cohort, assessment: public as of Nov 3 2026
