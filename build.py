@@ -426,8 +426,6 @@ def with_printable(p, body):
     if p["slug"] not in PRINTABLES:
         return body
     row = '\n<div class="btn-row" style="margin:28px 0">%s</div>\n' % printable_btn(p["slug"], "Download These Prayers (PDF)" if p["slug"] != "what-is-worship" else "Download the Five Steps (PDF)")
-    if p["slug"] in PRAYER7_POSTS:
-        row += prayer7_box(p["slug"])
     for mark, after in (("</ol>", True), ("<h2>Make It a Family Rhythm</h2>", False), ("<h3>Worship Is a Way of Life</h3>", False)):
         if body.count(mark) == 1:
             return body.replace(mark, mark + row if after else row + mark)
@@ -597,12 +595,14 @@ def midpost_cta_html():
 
 def _post_body(p):
     b = with_next_step(p, with_gifts_cta(p, p["body"]))
-    return b if p.get("_nl_top") else with_midpost_cta(b)
+    # Son and daughter posts: the 7 Days of Prayer box sits right after the 10 prayers, in place of
+    # the weekly blog box (Hazen, Dec 24, 2026). The blog signup is still at the bottom of the page.
+    return b if p.get("_nl_top") else with_midpost_cta(b, prayer7_box(p["slug"]) if p["slug"] in PRAYER7_POSTS else None)
 
 
-def with_midpost_cta(body):
+def with_midpost_cta(body, cta=None):
     import re as _re
-    cta = midpost_cta_html()
+    cta = cta or midpost_cta_html()
     h2 = [m.start() for m in _re.finditer(r"<h2[ >]", body)]
     if len(h2) >= 2:
         i = h2[1]
