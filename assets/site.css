@@ -594,3 +594,5 @@ section.transcripts details[open] summary .tx-open{visibility:hidden}
 section.transcripts .transcript-body{padding:0 20px 20px;max-width:720px;line-height:1.65}
 section.transcripts .transcript-body h4{margin:24px 0 8px}
 section.transcripts .transcript-body blockquote{margin:12px 0;padding-left:16px;border-left:3px solid var(--green-ink);font-style:italic}
+/* Buttons inside article text keep button colors, not link colors (Dec 24, 2026) */
+.post-body .btn-row a.btn{text-decoration:none}.post-body .btn-row a.btn-primary{color:#fff}
