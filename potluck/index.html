@@ -196,7 +196,7 @@
   <img class="art pie" src="/assets/img/potluck/pie.webp" alt="" width="275" height="595">
   <img class="pl-logo" src="/assets/img/potluck/gatecity-logo-green.png" alt="GateCity Buckhead" width="750" height="257">
   <h1>Church Family <span>Potluck</span></h1>
-  <p class="pl-when">Saturday, January 9</p>
+  <p class="pl-when">Saturday, January 9 at 4pm</p>
   <a class="btn pl-btn" href="#rsvp">Save My Seat <span class="arrow">&rarr;</span></a>
 </div>
 <div class="pl-letter">
@@ -206,7 +206,7 @@
   <p class="pl-sign">Hazen and Hannah</p>
 </div>
 <div class="pl-facts">
-  <div><b>When</b>Saturday, January 9<br>We&rsquo;ll email you the start time.</div>
+  <div><b>When</b>Saturday, January 9<br>4pm</div>
   <div><b>Where</b>The Stevens&rsquo; home<br>2382 Old Fountain Rd<br>Lawrenceville, GA 30043<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=2382+Old+Fountain+Rd,+Lawrenceville,+GA+30043" target="_blank" rel="noopener">Get directions</a></div>
   <div><b>Bring</b>A dish to share, and the whole family. Kids are welcome.</div>
 </div>
@@ -234,8 +234,8 @@
       <p class="vf-fine">Plans change? Send the form again with the same email and we&rsquo;ll use your latest answer. Your dish shows on the list below without your name. <a href="/privacy">Privacy policy</a>.</p>
     </form>
     <div id="pl-done" tabindex="-1">
-      <h3>We saved you a seat. See you January 9.</h3>
-      <p>We&rsquo;ll email you the start time before then. We can&rsquo;t wait to have you in our home.</p>
+      <h3>We saved you a seat. See you January 9 at 4pm.</h3>
+      <p>2382 Old Fountain Rd, Lawrenceville, GA 30043. We can&rsquo;t wait to have you in our home.</p>
     </div>
     <div class="pl-menu" id="pl-menu"><h3>On the table so far</h3><ul id="pl-list"></ul></div>
   </div>
@@ -244,7 +244,7 @@
 <script>
 (function(){
   var SB='https://egccpqcdpmvkkgdunpuc.supabase.co/rest/v1/rpc/', KEY='sb_publishable_THG77diuxLtHQ_BpN2SvVw_Z2w9XHda';
-  var CATS=[['main','Main dish'],['side','Side dish'],['salad','Salad or fruit'],['bread','Bread or rolls'],['dessert','Dessert'],['drinks','Drinks or ice'],['supplies','Plates or cups'],['none','Just us']];
+  var CATS=[['main','Main dish'],['side','Side dish'],['salad','Salad or fruit'],['bread','Bread or rolls'],['dessert','Dessert'],['none','Just us']];
   var $=function(i){return document.getElementById(i);};
   $('pl-cats').innerHTML=CATS.map(function(c){return '<label><span><input type="radio" name="category" value="'+c[0]+'">'+c[1]+'</span>'+(c[0]==='none'?'':'<small id="n-'+c[0]+'"></small>')+'</label>';}).join('');
   function rpc(fn,b){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});}
