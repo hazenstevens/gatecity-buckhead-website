@@ -1557,6 +1557,98 @@ def questions_pages():
     return pages
 
 
+def teachings_pages():
+    """'Short Teachings': /teachings/ hub + one page per short teaching (from teachings_data.py).
+    Each page is built around the question the video answers, with VideoObject markup."""
+    import html as H, json
+    from teachings_data import TEACHINGS
+    pages, items = {}, []
+    pub = {"@type": "Organization", "name": "GateCity Buckhead", "url": "https://gatecitybuckhead.com/",
+           "logo": {"@type": "ImageObject", "url": "https://gatecitybuckhead.com/assets/img/logo.png"}}
+    for t in TEACHINGS:
+        mins, secs = divmod(t["secs"], 60)
+        body = f"""<div class="pagehead">
+  <div class="wrap narrow">
+    <div class="eyebrow on-dark"><a href="/teachings/" style="color:inherit">Short Teachings</a> &middot; {mins} min</div>
+    <h1>{H.escape(t['title'])}</h1>
+    <p class="lede">{H.escape(t['q'])}</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap narrow">
+    <a class="msg-thumb" href="https://www.youtube.com/watch?v={t['video']}" data-yt-embed="{t['video']}" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/{t['video']}/maxresdefault.jpg" alt="{H.escape(t['title'])}, a short teaching from Pastor Hazen Stevens" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap narrow">
+    <div class="q-answer">
+      <div class="eyebrow">The short answer</div>
+      <p class="lede">{H.escape(t['answer'])}</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap narrow post-body prose">
+{t['body']}
+    <p><strong>Scriptures:</strong> {H.escape(t['scriptures'])}</p>
+    <h2>A prayer you can pray</h2>
+    <p><em>{H.escape(t['prayer'])}</em></p>
+    <h2>Watch the full message</h2>
+    <p>This teaching comes from <a href="https://www.youtube.com/watch?v={t['full']}" target="_blank" rel="noopener">{H.escape(t['full_title'])}</a>, part of our Family Matters series in Ephesians.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="https://www.youtube.com/watch?v={t['full']}" target="_blank" rel="noopener">Watch the Full Message <span class="arrow">&rarr;</span></a><a class="btn btn-outline" href="/plans/family-matters/">Family Matters Bible Plan <span class="arrow">&rarr;</span></a></div>
+  </div>
+</section>
+"""
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "VideoObject", "name": t["title"], "description": t["desc"],
+             "thumbnailUrl": ["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % t["video"]],
+             "uploadDate": t["date"] + "T12:00:00-05:00", "duration": "PT%dM%dS" % (mins, secs),
+             "embedUrl": "https://www.youtube.com/embed/%s" % t["video"],
+             "url": "https://www.youtube.com/watch?v=%s" % t["video"], "inLanguage": "en", "publisher": pub},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": t["q"],
+             "acceptedAnswer": {"@type": "Answer", "text": t["answer"]}}]}]}
+        body += '\n<script type="application/ld+json">%s</script>\n' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+        others = [o for o in TEACHINGS if o is not t]
+        body += """
+<section class="tight">
+  <div class="wrap">
+    <div class="eyebrow">Short Teachings</div>
+    <h2>More answers in five minutes or less.</h2>
+    <div class="cards">
+%s
+    </div>
+  </div>
+</section>
+""" % "\n".join(f"""      <a class="card q-card" href="/teachings/{o['slug']}/"><div class="card-body"><h3>{H.escape(o['title'])}</h3><p>{H.escape(o['q'])}</p><span class="card-link">Watch and read <span class="arrow">&rarr;</span></span></div></a>""" for o in others)
+        body += "\n" + CTA_DEEPER
+        pages["t:" + t["slug"]] = ("teachings/%s/index.html" % t["slug"], "%s | Short Teaching | GateCity Buckhead" % t["title"], t["desc"], True, body)
+        items.append(f"""      <a class="card q-card" href="/teachings/{t['slug']}/"><img src="https://i.ytimg.com/vi/{t['video']}/mqdefault.jpg" alt="{H.escape(t['title'])}" loading="lazy" style="width:100%;display:block;border-radius:10px 10px 0 0"><div class="card-body"><h3>{H.escape(t['title'])}</h3><p>{H.escape(t['q'])}</p><span class="card-link">Watch and read ({t['secs'] // 60} min) <span class="arrow">&rarr;</span></span></div></a>""")
+    hub = """<div class="pagehead">
+  <div class="wrap">
+    <div class="eyebrow on-dark">Resources</div>
+    <h1>Short teachings.</h1>
+    <p class="lede">Three to five minute answers from Pastor Hazen Stevens to the questions people are asking about prayer, the Bible, shame, loneliness, and living close to God. Each one comes from a Sunday message at GateCity Buckhead in Atlanta.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="cards">
+%s
+    </div>
+  </div>
+</section>
+""" % "\n".join(items) + CTA_DEEPER
+    pages["t:hub"] = ("teachings/index.html", "Short Teachings | GateCity Buckhead", "Three to five minute Bible teachings from Pastor Hazen Stevens on prayer, studying the Bible, freedom from shame, loneliness, and living close to God.", True, hub)
+    return pages
+
+
 # Psalms with no plan of their own in psalms_data.py get the closest existing plan (Nov 22, 2026).
 PSALM_DEFAULT_PLAN = {127: "family-matters", 128: "family-matters", 131: "the-surrendered-mind",
                       132: "gladness-in-god", 134: "gladness-in-god"}   # everything else: where-does-my-help-come-from
@@ -1741,6 +1833,7 @@ def main():
     GEN = plan_pages()
     GEN.update(series_pages())
     GEN.update(questions_pages())
+    GEN.update(teachings_pages())
     GEN.update(psalm_pages())
     for k, v in GEN.items():
         PAGES[k] = v[:4]
