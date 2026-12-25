@@ -1,0 +1,144 @@
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+.pl{--cream:#FEF6E4;--pine:#104431;--rust:#A03422;background:var(--cream);color:#26241F;overflow:hidden}
+.pl section{background:transparent;position:relative}
+.pl h1,.pl h2,.pl h3,.pl .pl-sign{font-family:Gloock,Georgia,serif;font-weight:400;color:var(--pine);letter-spacing:-.01em}
+.pl .art{position:absolute;pointer-events:none;height:auto}
+.pl-hero{position:relative;text-align:center;padding:clamp(218px,27vw,330px) 24px clamp(56px,8vw,120px)}
+.pl-hero .casserole{top:72px;left:50%;transform:translateX(-56%);width:clamp(290px,38vw,540px)}
+.pl-hero .rosemary{top:80px;left:calc(50% + clamp(120px,17vw,250px));width:clamp(120px,17vw,250px)}
+.pl-hero .salad{left:0;top:clamp(260px,24vw,300px);width:clamp(74px,18vw,270px)}
+.pl-hero .pie{right:0;top:clamp(236px,21vw,260px);width:clamp(74px,18vw,265px)}
+.pl-logo{width:clamp(150px,16vw,196px);height:auto;margin:0 auto 20px;display:block}
+.pl-cats{min-width:0}.pl-cats label{min-width:0;position:relative}
+.pl-hero h1{font-size:clamp(34px,5vw,60px);line-height:1;margin:0}
+.pl-hero h1 span{display:block;font-size:1.92em;line-height:.98}
+.pl-when{color:var(--rust);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(14px,1.5vw,18px);margin:24px 0 26px}
+.pl-btn{background:var(--pine);color:#fff}.pl-btn:hover{background:#1C6E47;color:#fff}
+.pl-letter{max-width:640px;margin:0 auto;padding:12px 24px 72px;text-align:center}
+.pl-letter p{font-size:clamp(18px,1.7vw,21px);line-height:1.6;margin:0 0 18px}
+.pl-letter .pl-first{font-family:Gloock,Georgia,serif;font-size:clamp(25px,3vw,34px);line-height:1.28;color:var(--pine);margin-bottom:22px;text-wrap:balance}
+.pl .pl-sign{font-size:27px;margin:26px 0 0}
+.pl-facts{max-width:900px;margin:0 auto;padding:0 24px 150px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pl-facts div{border-top:2px solid var(--pine);padding-top:16px}
+.pl-facts b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:23px;color:var(--pine);margin-bottom:6px}
+.pl-facts a{color:var(--rust);font-weight:700;text-underline-offset:3px}
+.pl-breadrow{position:relative;height:0}
+.pl-breadrow .bread{bottom:0;left:50%;transform:translateX(-50%);width:clamp(300px,42vw,520px)}
+.pl-table{background:#fff;border-top:2px solid var(--pine);padding:clamp(52px,7vw,88px) 24px clamp(64px,8vw,110px)}
+.pl-in{max-width:680px;margin:0 auto}
+.pl-in h2{font-size:clamp(34px,4.4vw,50px);line-height:1.08;margin:0 0 10px}
+.pl-in>p{font-size:17px;margin:0}
+.pl fieldset{border:0;padding:0;margin:0;min-width:0}
+.pl legend{font-size:14.5px;font-weight:700;padding:0;margin-bottom:10px}
+.pl-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.visit-form .pl-cats label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:10px 15px;border:1.5px solid #d9d2c0;border-radius:10px;background:var(--cream);cursor:pointer;font-size:16px;font-weight:600}
+.visit-form .pl-cats input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.pl-cats small{font-size:13.5px;font-weight:600;color:#6a6353;white-space:nowrap}
+.pl-cats small.low{color:var(--rust)}
+.pl-cats label:hover{border-color:var(--pine)}
+.visit-form .pl-cats label:has(input:checked){background:var(--pine);border-color:var(--pine);color:#fff}
+.pl-cats label:has(input:checked) small{color:#fff}
+.pl-cats label:has(input:focus-visible){outline:3px solid #A03422;outline-offset:2px}
+.visit-form textarea{min-height:78px;resize:vertical}
+.pl-menu{margin-top:54px;padding-top:30px;border-top:2px solid var(--pine);display:none}
+.pl-menu h3{font-size:29px;margin:0 0 4px}
+.pl-menu ul{list-style:none;padding:0;margin:14px 0 0}
+.pl-menu li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e6dfcd;overflow-wrap:anywhere}
+.pl-menu li span{color:#6a6353;font-size:15px;white-space:nowrap}
+@media(max-width:560px){.visit-form .pl-cats label{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:66px;padding:10px 13px}}
+#pl-done{display:none;margin-top:30px}#pl-done h3{font-size:32px;margin-bottom:10px}
+@media(max-width:700px){.pl-facts{grid-template-columns:1fr;gap:22px;padding-bottom:128px}.pl-hero .salad{top:372px}.pl-hero .pie{top:330px}.pl-hero{padding-top:212px;padding-bottom:64px}}
+</style>
+<div class="pl">
+<div class="pl-hero">
+  <img class="art casserole" src="/assets/img/potluck/casserole.webp" alt="" width="580" height="205">
+  <img class="art rosemary" src="/assets/img/potluck/rosemary.webp" alt="" width="285" height="170">
+  <img class="art salad" src="/assets/img/potluck/salad.webp" alt="" width="285" height="615">
+  <img class="art pie" src="/assets/img/potluck/pie.webp" alt="" width="275" height="595">
+  <img class="pl-logo" src="/assets/img/potluck/gatecity-logo-green.png" alt="GateCity Buckhead" width="750" height="257">
+  <h1>Church Family <span>Potluck</span></h1>
+  <p class="pl-when">Saturday, January 9</p>
+  <a class="btn pl-btn" href="#rsvp">Save My Seat <span class="arrow">&rarr;</span></a>
+</div>
+<div class="pl-letter">
+  <p class="pl-first">Hannah and I are so excited to invite you into our home for a church potluck.</p>
+  <p>Bring something special, a dish you&rsquo;re excited to share with your spiritual family. We&rsquo;ll eat, catch up, and enjoy being together.</p>
+  <p>We&rsquo;ll also take a little time to share our hopes and goals for the new year, and pray for one another.</p>
+  <p class="pl-sign">Hazen and Hannah</p>
+</div>
+<div class="pl-facts">
+  <div><b>When</b>Saturday, January 9<br>We&rsquo;ll email you the start time.</div>
+  <div><b>Where</b>The Stevens&rsquo; home<br>2382 Old Fountain Rd<br>Lawrenceville, GA 30043<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=2382+Old+Fountain+Rd,+Lawrenceville,+GA+30043" target="_blank" rel="noopener">Get directions</a></div>
+  <div><b>Bring</b>A dish to share, and the whole family. Kids are welcome.</div>
+</div>
+<div class="pl-breadrow"><img class="art bread" src="/assets/img/potluck/bread.webp" alt="" width="740" height="205"></div>
+<div class="pl-table" id="rsvp">
+  <div class="pl-in">
+    <h2>Who&rsquo;s coming, and what are you bringing?</h2>
+    <p id="pl-people" aria-live="polite">Be the first to save a seat.</p>
+    <form id="pl-form" class="visit-form" novalidate>
+      <div class="vf-row">
+        <label>First name<input name="first" autocomplete="given-name" required maxlength="80"></label>
+        <label>Last name<input name="last" autocomplete="family-name" required maxlength="80"></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <div class="vf-row">
+        <label>Adults, including you<input name="adults" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+        <label>Kids<input name="kids" type="number" inputmode="numeric" min="0" max="20" value="0"></label>
+      </div>
+      <fieldset><legend>I&rsquo;m bringing</legend><div class="pl-cats" id="pl-cats"></div></fieldset>
+      <label id="pl-dish"><span>What is it?</span><input name="dish" maxlength="60" placeholder="Grandma&rsquo;s mac and cheese"></label>
+      <label><span>Allergies or anything we should know <span class="opt">(optional)</span></span><textarea name="notes" maxlength="500"></textarea></label>
+      <input type="text" name="website" class="vf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="vf-err" id="pl-err" role="alert"></p>
+      <div class="btn-row"><button class="btn pl-btn" type="submit" id="pl-submit">Save My Seat <span class="arrow">&rarr;</span></button></div>
+      <p class="vf-fine">Plans change? Send the form again with the same email and we&rsquo;ll use your latest answer. Your dish shows on the list below without your name. <a href="/privacy">Privacy policy</a>.</p>
+    </form>
+    <div id="pl-done" tabindex="-1">
+      <h3>We saved you a seat. See you January 9.</h3>
+      <p>We&rsquo;ll email you the start time before then. We can&rsquo;t wait to have you in our home.</p>
+    </div>
+    <div class="pl-menu" id="pl-menu"><h3>On the table so far</h3><ul id="pl-list"></ul></div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var SB='https://egccpqcdpmvkkgdunpuc.supabase.co/rest/v1/rpc/', KEY='sb_publishable_THG77diuxLtHQ_BpN2SvVw_Z2w9XHda';
+  var CATS=[['main','Main dish'],['side','Side dish'],['salad','Salad or fruit'],['bread','Bread or rolls'],['dessert','Dessert'],['drinks','Drinks or ice'],['supplies','Plates or cups'],['none','Just us']];
+  var $=function(i){return document.getElementById(i);};
+  $('pl-cats').innerHTML=CATS.map(function(c){return '<label><span><input type="radio" name="category" value="'+c[0]+'">'+c[1]+'</span>'+(c[0]==='none'?'':'<small id="n-'+c[0]+'"></small>')+'</label>';}).join('');
+  function rpc(fn,b){return fetch(SB+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});}
+  function draw(s){
+    var d=s.dishes||{}, it=s.items||[], p=s.people||0;
+    $('pl-people').textContent=p?(p===1?'1 person is':p+' people are')+' coming so far.':'Be the first to save a seat.';
+    CATS.forEach(function(c){var e=$('n-'+c[0]);if(!e)return;var n=d[c[0]]||0;e.textContent=n?n+' so far':(p?'still needed':'');e.className=n?'':'low';});
+    var u=$('pl-list');u.textContent='';
+    it.forEach(function(i){var c=CATS.filter(function(x){return x[0]===i.c;})[0];if(!c)return;var l=document.createElement('li'),t=document.createElement('span');l.textContent=i.d;t.textContent=c[1];l.appendChild(t);u.appendChild(l);});
+    $('pl-menu').style.display=u.children.length?'block':'none';
+  }
+  function load(){rpc('potluck_summary').then(function(r){return r.ok?r.json():{};}).then(draw).catch(function(){});}
+  draw({}); load();
+  var f=$('pl-form'), err=$('pl-err'), btn=$('pl-submit'), dish=$('pl-dish');
+  function v(n){return ((f.elements[n]&&f.elements[n].value)||'').trim();}
+  $('pl-cats').addEventListener('change',function(){dish.style.display=v('category')==='none'?'none':'';});
+  f.addEventListener('submit',async function(e){
+    e.preventDefault(); err.textContent='';
+    if(v('website')) return;
+    if(!v('first')||!v('last')) return err.textContent='Please add your first and last name.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) return err.textContent='Please add a valid email address.';
+    if(!v('category')) return err.textContent='Please choose what you are bringing.';
+    if(v('category')!=='none'&&!v('dish')) return err.textContent='Please tell us what you are bringing.';
+    btn.disabled=true; btn.firstChild.textContent='Sending... ';
+    try{
+      var r=await rpc('potluck_rsvp',{p_first:v('first'),p_last:v('last'),p_email:v('email'),p_phone:'',p_adults:parseInt(v('adults'),10)||1,p_kids:parseInt(v('kids'),10)||0,p_category:v('category'),p_dish:v('dish'),p_notes:v('notes'),p_source:location.search.slice(0,200)});
+      if(!r.ok){var m=null;try{m=(await r.json()).message;}catch(_){}throw new Error(m||'save');}
+      f.style.display='none'; var done=$('pl-done'); done.style.display='block'; done.focus(); load();
+    }catch(ex){
+      btn.disabled=false; btn.firstChild.textContent='Save My Seat ';
+      err.textContent=(ex.message&&ex.message!=='save'&&ex.message.length<120)?ex.message:'Something went wrong on our end. Please try again, or email info@gatecityatl.com and we will add you.';
+    }
+  });
+})();
+</script>
