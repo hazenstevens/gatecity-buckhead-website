@@ -277,7 +277,7 @@ PLANS = [
                    "Healthy structures that carry the Spirit instead of quenching Him",
                    "Personal, relational, and missional jars to gather this week"],
         "who": "For anyone who leads something, a home, a group, a team, or a ministry, and wants more of God in it.",
-        "blogs": ['the-mystery-of-making-room', 'what-is-corporate-prayer'],
+        "blogs": ['jars-for-the-oil', 'the-mystery-of-making-room', 'what-is-corporate-prayer'],
     },
     {
         "slug": "learning-to-float", "questions": ['What is spiritual formation?', 'How do I grow spiritually without striving?', 'What is a rule of life?', 'What are spiritual practices and rhythms?'], "id": "82095", "days": 9,
@@ -290,7 +290,7 @@ PLANS = [
                    "The quiet ways we put ourselves back in charge",
                    "Writing a simple rule of life"],
         "who": "For anyone tired of striving who wants to grow by surrendering to God.",
-        "blogs": ['the-power-of-presence-strength-in-stillness', 'selah-shalom-shabbat', 'ending-the-year-with-momentum-not-mess'],
+        "blogs": ['learning-to-float', 'the-power-of-presence-strength-in-stillness', 'selah-shalom-shabbat', 'ending-the-year-with-momentum-not-mess'],
     },
     {
         "slug": "pour-out-your-soul", "questions": ['What can we learn from Hannah in the Bible?', 'What does 1 Samuel 1 teach about prayer?', 'How do I pray when I am in pain?', 'How do I bring my desires to God?'], "id": "82101", "days": 7,
