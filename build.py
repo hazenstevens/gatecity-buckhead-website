@@ -206,9 +206,13 @@ def ads_conversion(slug):
 # a click to a YouVersion Bible plan (bible.com/reading-plans links only, Nov 22, 2026) = bible_plan_click, a click to buy a book = book_click,
 # playing a message video = video_play, a devotional PDF = devotional_download (Nov 13, 2026).
 # The prayer form fires prayer_request on a successful submit (assets/site.js).
+# Dec 31, 2026: a click on a Google or Apple Maps link = get_directions; a click to a Church Center form
+# (kids pre-register, connect, serve, membership, baptism) = connect_click.
 CLICK_EVENTS = ("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;"
     "var h=a.href||'';var n=/bible\\.com\\/([a-z]{2,3}(-[a-z]{2,4})?\\/)?reading-plans\\//i.test(h)?'bible_plan_click':(/amazon\\.|amzn\\.to|a\\.co\\//i.test(h)?'book_click':"
-    "(a.hasAttribute('data-yt-embed')||/youtube\\.com\\/watch|youtu\\.be\\//i.test(h)?'video_play':(/\\.pdf(\\?|#|$)/i.test(h)?'devotional_download':'')));"
+    "(a.hasAttribute('data-yt-embed')||/youtube\\.com\\/watch|youtu\\.be\\//i.test(h)?'video_play':(/\\.pdf(\\?|#|$)/i.test(h)?'devotional_download':"
+    "(/maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl|maps\\.apple\\.com/i.test(h)?'get_directions':"
+    "(/churchcenter\\.com\\/people\\/forms\\//i.test(h)?'connect_click':'')))));"
     "if(n)gtag('event',n,{link_url:h,page_path:location.pathname});},true);")
 
 def gtag():

@@ -99,6 +99,15 @@
         ifr.setAttribute('allowfullscreen','');
         f.appendChild(ifr); th.parentNode.replaceChild(f,th);
       });
+      // The "Watch the Latest Message" button plays the same embed on the page instead of leaving for YouTube.
+      sec.querySelectorAll('[data-lm-play]').forEach(function(b){
+        b.addEventListener('click',function(ev){
+          ev.preventDefault();
+          var t=sec.querySelector('a.msg-thumb');
+          if(t){ t.click(); }
+          var box=sec.querySelector('.msg-embed'); if(box&&box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'center'});
+        });
+      });
     }
     var nw=sec.querySelector('[data-lm-now]'); if(nw&&j.messageTitle){nw.textContent='This week: '+(j.part?'Part '+j.part+', ':'')+j.messageTitle;}
     var t=sec.querySelector('[data-lm-title]'); if(t)t.textContent=j.messageTitle||j.title;
@@ -111,7 +120,7 @@
     var l=sec.querySelector('[data-lm-lede]');
     if(l){
       var s=j.series?(j.series+(j.part?', Part '+j.part:'')):'';
-      l.textContent=(s?s+'. ':'')+'Missed Sunday? Every message goes up on YouTube. Start there, then join us in the room this week.';
+      l.textContent=(s?s+'. ':'')+'Missed Sunday? Watch the latest message right here, then join us in the room this week.';
     }
   }).catch(function(){});
 })();

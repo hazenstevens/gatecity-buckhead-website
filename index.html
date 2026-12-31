@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=cce8b552">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Church", "name": "GateCity Buckhead", "alternateName": "All Peoples Church, Inc.", "url": "https://gatecitybuckhead.com/", "telephone": "+1-404-419-7476", "image": "https://gatecitybuckhead.com/assets/img/hero.jpg", "logo": "https://gatecitybuckhead.com/assets/img/icon-512.png", "description": "A non-denominational, Spirit-filled, multi-ethnic church in Buckhead, Atlanta. Sundays at 11am at Atlanta International School, with BuckCity Kids for age 3 through 5th grade.", "address": {"@type": "PostalAddress", "streetAddress": "2890 N Fulton Dr NE", "addressLocality": "Atlanta", "addressRegion": "GA", "postalCode": "30305", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 33.833876, "longitude": -84.3785181}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:15", "closes": "13:30"}], "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJOT2M3r0P9YgRZCO6U3aUlPM", "parentOrganization": {"@type": "Organization", "name": "All Peoples Church, Inc."}, "sameAs": ["https://www.instagram.com/gcbuckhead/", "https://www.facebook.com/gatecitybuckhead", "https://www.youtube.com/@GateCityBuckhead"]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4MC8WLF9HS"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4MC8WLF9HS');gtag('config','AW-18553804873');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href||'';var n=/bible\.com\/([a-z]{2,3}(-[a-z]{2,4})?\/)?reading-plans\//i.test(h)?'bible_plan_click':(/amazon\.|amzn\.to|a\.co\//i.test(h)?'book_click':(a.hasAttribute('data-yt-embed')||/youtube\.com\/watch|youtu\.be\//i.test(h)?'video_play':(/\.pdf(\?|#|$)/i.test(h)?'devotional_download':'')));if(n)gtag('event',n,{link_url:h,page_path:location.pathname});},true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4MC8WLF9HS');gtag('config','AW-18553804873');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href||'';var n=/bible\.com\/([a-z]{2,3}(-[a-z]{2,4})?\/)?reading-plans\//i.test(h)?'bible_plan_click':(/amazon\.|amzn\.to|a\.co\//i.test(h)?'book_click':(a.hasAttribute('data-yt-embed')||/youtube\.com\/watch|youtu\.be\//i.test(h)?'video_play':(/\.pdf(\?|#|$)/i.test(h)?'devotional_download':(/maps\.google\.|google\.[a-z.]+\/maps|maps\.app\.goo\.gl|maps\.apple\.com/i.test(h)?'get_directions':(/churchcenter\.com\/people\/forms\//i.test(h)?'connect_click':'')))));if(n)gtag('event',n,{link_url:h,page_path:location.pathname});},true);</script>
 <script src="https://js.churchcenter.com/modal/v1" defer></script>
 </head>
 <body class="">
@@ -57,7 +57,6 @@
           <a href="/cohort">Discipleship Cohort</a>
           <a href="/assessment/">Your Walk with Jesus Assessment</a>
           <a href="/events/">Events</a>
-          <a href="/christmas-eve/">Christmas Eve Candlelight</a>
         </div></div>
       </div>
       <div class="has-menu">
@@ -110,7 +109,6 @@
       <a href="/cohort">Discipleship Cohort</a>
       <a href="/assessment/">Your Walk with Jesus Assessment</a>
       <a href="/events/">Events</a>
-      <a href="/christmas-eve/">Christmas Eve Candlelight</a>
     </div>
     <div class="mn-group">
       <span>Resources</span>
@@ -165,19 +163,68 @@
   </div>
 </div>
 
-<section class="tight wwj-band" id="christmas-eve">
-  <div class="wrap split wide-left">
-    <a class="msg-thumb" href="/christmas-eve/">
-      <img src="/assets/img/christmas-eve-candlelight.jpg" alt="Candlelight at the GateCity Buckhead Christmas Eve service" loading="lazy" style="opacity:1">
-    </a>
-    <div>
-      <div class="eyebrow">Christmas Eve &middot; Thursday, December 24 &middot; 5pm</div>
-      <h2>Christmas Eve Candlelight.</h2>
-      <p class="lede">Step into the warmth and light of Christ. Classic carols, candlelight and a short message for the whole family, with Christmas cookies and hot drinks after. Atlanta International School.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="/christmas-eve/">Save Your Spot <span class="arrow">&rarr;</span></a><a class="btn btn-outline" href="/mystery-and-majesty/">Get the Advent Devotional</a></div>
-    </div>
+<section class="plan-sec tight" id="plan">
+  <div class="wrap narrow">
+    <div class="eyebrow">Plan Your Visit</div>
+    <h2>Tell us you&rsquo;re coming.</h2>
+    <p class="lede">Takes about 30 seconds. We&rsquo;ll save you a front-row parking spot, have a guest bag ready for you, and someone will be watching for you at the door.</p>
+    <form id="visit-form" class="visit-form" novalidate>
+      <div class="vf-row">
+        <label>First name<input name="first" autocomplete="given-name" required maxlength="80"></label>
+        <label>Last name<input name="last" autocomplete="family-name" required maxlength="80"></label>
+      </div>
+      <div class="vf-row">
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label>Which Sunday?<select name="date" id="vf-date" required></select></label>
+      </div>
+      <input type="text" name="website" class="vf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="vf-err" id="vf-err" role="alert"></p>
+      <div class="btn-row"><button class="btn btn-primary" type="submit" id="vf-submit">I&rsquo;m Coming <span class="arrow">&rarr;</span></button><a class="btn btn-outline" href="/new-here/#plan">Bringing kids? Add them here</a></div>
+      <p class="vf-fine vf-consent">You&rsquo;ll also get our weekly email; unsubscribe anytime.</p>
+      <p class="vf-fine">We&rsquo;ll only use this to welcome you and follow up after your visit. <a href="/privacy">Privacy policy</a>.</p>
+    </form>
   </div>
 </section>
+<script>
+(function(){
+  var SB='https://egccpqcdpmvkkgdunpuc.supabase.co', KEY='sb_publishable_THG77diuxLtHQ_BpN2SvVw_Z2w9XHda';
+  var f=document.getElementById('visit-form'); if(!f) return;
+  var sel=document.getElementById('vf-date'), err=document.getElementById('vf-err'), btn=document.getElementById('vf-submit');
+  // next 8 Sundays in Atlanta time; after 12:30pm on a Sunday, start with next week (same as /new-here/)
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+  var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var add=(7-d.getDay())%7; if(add===0 && (now.getHours()>12 || (now.getHours()===12&&now.getMinutes()>=30))) add=7;
+  d.setDate(d.getDate()+add);
+  for(var i=0;i<8;i++){
+    var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    var o=document.createElement('option'); o.value=iso;
+    var md=d.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+    o.textContent=(i===0&&add===0?'Today, ':i===0&&add<7?'This Sunday, ':'Sunday, ')+md;
+    sel.appendChild(o); d.setDate(d.getDate()+7);
+  }
+  function v(n){return (f.elements[n].value||'').trim();}
+  f.addEventListener('submit',async function(e){
+    e.preventDefault(); err.textContent='';
+    if(v('website')) return;
+    if(!v('first')||!v('last')) return err.textContent='Please add your first and last name.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) return err.textContent='Please add a valid email address.';
+    btn.disabled=true; btn.firstChild.textContent='Saving... ';
+    try{
+      var r=await fetch(SB+'/rest/v1/rpc/plan_visit_submit',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_first:v('first'),p_last:v('last'),p_email:v('email'),p_phone:'',p_date:v('date'),
+          p_adults:1,p_kids:[],p_notes:'',p_zip:'',p_source:('home | '+(document.referrer||'')).slice(0,150)+' | '+location.search.slice(0,140)})});
+      if(!r.ok){var t=await r.text();var m=(t.match(/"message":"([^"]+)"/)||[])[1];throw new Error(m||'save');}
+      var id=await r.json();
+      try{await Promise.race([fetch('/api/plan-visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id})}),new Promise(function(res){setTimeout(res,8000);})]);}catch(_){}
+      try{sessionStorage.setItem('gcb-ec',JSON.stringify({email:v('email'),phone:'',first:v('first'),last:v('last')}));}catch(_){}
+      location.href='/new-here/thanks?d='+encodeURIComponent(v('date'));
+    }catch(ex){
+      btn.disabled=false; btn.firstChild.textContent='I\u2019m Coming ';
+      err.innerHTML=(ex.message&&ex.message!=='save'&&ex.message.length<120?ex.message+' ':'Something went wrong on our end. ')+'You can also <a href="https://gatecity-buckhead.churchcenter.com/people/forms/888536">tell us here</a>.';
+    }
+  });
+})();
+</script>
 
 <section class="dark" id="latest-message" data-lm-fallback="rNHxwpnDRR4" data-lm-fallback-title="How God Forms You: Progress, Not Perfection | Formed for a Purpose, Part 4" data-lm-fallback-msg="How God Forms You: Progress, Not Perfection" data-lm-fallback-series="Formed for a Purpose" data-lm-fallback-part="4">
   <div class="wrap split wide-left">
@@ -188,9 +235,9 @@
     <div>
       <div class="eyebrow on-dark">Latest Message &middot; Sundays at 11am</div>
       <h2 data-lm-title>How to Make Room for Jesus This Christmas</h2>
-      <p class="lede" data-lm-lede>Missed Sunday? Every message goes up on YouTube. Start there, then join us in the room this week.</p>
-      <p style="margin-top:14px">Our Advent series, <b>Mystery &amp; Majesty</b>, is underway. <a href="/mystery-and-majesty/" style="color:inherit;text-decoration:underline">Read along this Advent</a>.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="https://www.youtube.com/@GateCityBuckhead" data-lm-link>Watch the Latest Message <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="/blog/the-controversy-of-a-king">Read the Latest Blog</a></div>
+      <p class="lede" data-lm-lede>Missed Sunday? Watch the latest message right here, then join us in the room this week.</p>
+      <p style="margin-top:14px">Our January series, <b>Foundations of Revival</b>, begins Sunday, January 3 at 11am.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="https://www.youtube.com/@GateCityBuckhead" data-lm-link data-lm-play>Watch the Latest Message <span class="arrow">&rarr;</span></a><a class="btn btn-ghost" href="/blog/the-controversy-of-a-king">Read the Latest Blog</a></div>
     </div>
   </div>
 </section>
@@ -362,7 +409,6 @@
       <div class="f-col">
         <h4>Connect</h4>
         <a href="/connect/">Stay Connected</a>
-        <a href="/christmas-eve/">Christmas Eve</a>
         <a href="/digital-community#prayer">Virtual Prayer</a>
         <a href="/digital-community#groups">Small Groups</a>
         <a href="/digital-community#forum">Sunday Forum</a>
@@ -422,7 +468,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/site.js?v=e92972e9" defer></script>
+<script src="/assets/site.js?v=594cebe7" defer></script>
 
 </body>
 </html>
