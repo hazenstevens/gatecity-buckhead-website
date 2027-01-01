@@ -26,7 +26,7 @@ LINKS = {
     "FORM_SERVE":      CC + "/people/forms/856748",
     "FORM_CONNECT":    CC + "/people/forms/854046",   # "I Want To Learn More!" form
     "FORM_PRAYER":     CC + "/people/forms/912170",   # "Virtual Prayer" form
-    "FORM_FORMATION":  CC + "/people/forms/1331359",
+    "FORM_FORMATION":  CC + "/people/forms/1399386",
     "FORM_MEMBER":     CC + "/people/forms/858540",
     "FORM_BAPTISM":    CC + "/people/forms/888611",
     "FORM_KIDS":       CC + "/people/forms/888536",
